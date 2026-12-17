@@ -1,19 +1,20 @@
 # Protocol decisions
 
-Active direction: minimize new work, recover and validate the existing evidence, then revise the proposal. This decision log is not supervisor approval.
+Active direction: revise the proposal to match supplied practical work, using only existing evidence. No new imaging analysis is authorized in this phase.
 
 | Decision | Current position |
 |---|---|
-| D01 Cohort | No final processed sample selected. Prefer recovered original multisite Schaefer-200 analysis if its cohort and outputs are verifiable. NYU ZIP proves only 6 ASD and 0 controls. |
-| D02 Study design | Comparative ASD/control only with valid evidence for both groups; otherwise propose descriptive ASD pilot or separately approved minimal rerun. |
-| D03 Primary method | Atlas-based resting-state FC (Schaefer); distinguish 200-region multisite report from 400-region NYU output. Do not merge cohorts or resolutions. |
-| D04 Preprocessing | Report describes CPAC, MNI152, band-pass and no-GSR; actual NYU derivative provenance, TR and motion handling still require verification. |
-| D05 Statistics | NYU output is raw Pearson r, not demonstrated Fisher Z. Multisite OLS, homogeneity, permutation, QC-FC and sensitivity claims await independent tables and methods. |
-| D06 Classification | Logistic Regression exists in source; NYU run report explicitly confirms it was skipped. No SSAE execution is verified. No performance claim. |
-| D07 Original novelty | ReHo/fALFF, SSAE, XAI/ROAR, learned parcellation and atlas comparison are proposed for exclusion, conditional on supervisor approval. |
-| D08 Clinical | ADOS metadata is not evidence of an association. No clinical/diagnostic utility claim from the current archive. |
-| D09 Structural analysis | T1 QC is an existing supporting result, distinct from BOLD. FreeSurfer claims require independent evidence; avoid expanding core scope. |
-| D10 Approval | Owner asked for proposal alignment and continuation. Final title, cohort, aims and removal of original novelty need supervisor approval and an evidence gate. |
+| D01 Primary cohort | Use the report-described WSL multi-site child cohort as the primary candidate (N=193 reported only). Group counts and manifest are unavailable. |
+| D02 NYU run | Separate technical pilot only: 6 ASD, 0 controls; never merge with the WSL cohort. |
+| D03 Primary methods | Schaefer-200/Yeo-7 cortical ROI time series, parcel homogeneity and FC as described in the report. Independent multi-site outputs are absent. |
+| D04 Preprocessing | Report describes CPAC/PCP, MNI152, 0.01–0.1 Hz band-pass and GSR disabled. Source-level verification unavailable. |
+| D05 Statistics | OLS, FDR, within-site 5,000 permutations, QC-FC and sensitivity are report-only. Do not cite numerical effects/p-values without tables. |
+| D06 ReHo/fALFF | Not evidenced. Parcel homogeneity is not ReHo; band-pass data do not establish fALFF. |
+| D07 Classifier | NYU Logistic Regression was skipped; no SSAE or valid classifier metrics. |
+| D08 XAI/ROAR/atlas | No outputs. Remove from revised core scope only with supervisor approval. |
+| D09 ADOS | Metadata exists, but no matched 193 cohort or association result. Not a primary objective. |
+| D10 Structural/dynamic extras | T1/FreeSurfer is separate structural work; Intrinsic Ignition is described as next-step design. Exclude from core proposal. |
+| D11 Approval | The reduced scope changes the original novelty. Supervisor approval is required before final text. |
 
 ## Evidence rule
-Use verified artifacts, distinguish report-only statements and code-only methods, and report missing outputs. Do not invent sample sizes, accuracy, p-values, maps or conclusions. No new experiments until essential gaps are agreed.
+Separate verified archive outputs, report-only methods/results and code-only methods. Never invent sample splits, p-values, accuracy, maps or clinical conclusions.

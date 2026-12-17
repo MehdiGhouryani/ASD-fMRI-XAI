@@ -1,25 +1,34 @@
-# Proposal revision map — pre-approval
+# Proposal revision map — evidence-first draft plan
 
-Not a final proposal. The proposed scope is conditional on recovery of sufficient evidence and supervisor approval.
+**Status:** ready for owner approval; not a rewritten proposal. The recommended direction is conditional on supervisor approval.
+
+## Candidate title
+**Persian:** تحلیل چندمرکزی اتصال عملکردی و همگنی درون‌ناحیه‌ای قشر مغز در کودکان مبتلا به اختلال طیف اوتیسم و کودکان دارای رشد معمول بر اساس داده‌های rs-fMRI پایگاه ABIDE-I
+
+**English:** Multisite Analysis of Cortical Functional Connectivity and Parcel Homogeneity in Children with Autism Spectrum Disorder and Typically Developing Controls Using ABIDE-I Resting-State fMRI
+
+## Proposed scope
+Focus on the report-described WSL multi-site Schaefer-200/Yeo-7 work: cortical ROI time series, parcel homogeneity, Pearson/Fisher-Z FC, 28 within/between-network measures, OLS with age/sex/FD/site, FDR, within-site permutation and QC-FC/sensitivity checks only where documented. Keep the NYU Schaefer-400 six-case run separate as a technical pilot, not part of the multi-site cohort.
+
+The 193-person cohort is report-reported only; exact group counts and source tables are unavailable. No group effects or p-values may be asserted as independently verified.
+
+## Section-by-section changes
 
 | Original section | Proposed correction |
 |---|---|
-| Title and keywords | Replace voxelwise XAI-guided redefinition with atlas-based resting-state functional connectivity. Use a comparative title only if two-group data are verified. |
-| Problem and importance (pp. 3–4) | Focus on regional connectivity in ASD; remove the claim that this study solves the XAI black-box or atlas-boundary problem. |
-| Novelty (p. 7) | Remove unsupported XAI redefinition, ROAR and novel atlas claims. Describe only demonstrable contribution; do not manufacture a substitute novelty. |
-| General and specific aims (pp. 7–8) | Retain data QC, ROI series and FC. Keep parcel homogeneity and group-level inference only if multisite outputs are recovered. Remove unverified methods with approval. |
-| Questions (pp. 8–9) | Match actual regional FC analysis; drop questions about best XAI method, boundary improvement and biological correspondence absent supporting work. |
-| Hypotheses (p. 9) | Original H1: voxelwise group difference / network coherence; revise to regional FC group difference only with comparative evidence. H2: gradient XAI superiority in ROAR; propose removal. H3: XAI atlas improvement and diagnostic accuracy; propose removal. No significance claim or retrospective outcome-driven hypothesis. For descriptive scope, replace comparative hypotheses with descriptive questions. |
-| Operational variables (pp. 9–10) | ASD label, ROI BOLD time series, Pearson FC, motion/QC; Fisher Z and other metrics only if verified or explicitly planned. |
-| Population and sampling (p. 12) | Report exact verified analyzed subjects by group and cohort, separately from phenotype eligibility and T1 counts. Do not merge multisite and NYU. |
-| Methods (pp. 10–14) | Describe the actual atlas and resolution, derivative provenance, time-series extraction, FC and verified statistics. No claim that ReHo/fALFF, SSAE, XAI, ROAR, learned atlas or ADOS association were executed. |
-| Analysis, references, schedule | Retain methods/metrics with evidence; update sources and tasks to match scope. Avoid unsupported clinical or diagnostic conclusions. |
+| Title and keywords (p. 1) | Remove XAI and voxelwise redefinition; identify resting-state FC and parcel analysis. |
+| Problem and central question (pp. 3–4) | Focus on multisite ASD/control connectivity and cortical parcel homogeneity. |
+| Importance and rationale (p. 4) | Remove unsupported diagnostic-utility claims. |
+| Literature review (pp. 5–7) | Retain ABIDE, FC, Schaefer/Yeo and motion/QC literature. |
+| Novelty (p. 7) | Reframe as reproducible multisite ROI/network analysis; no new atlas or algorithm claim. |
+| General/specific objectives (pp. 7–8) | Limit to cohort/QC, ROI series, parcel homogeneity, FC and documented group statistics. |
+| Questions/hypotheses (pp. 8–9) | Use nondirectional FC/homogeneity questions; remove XAI superiority and new-atlas hypotheses. |
+| Operational definitions (pp. 9–10) | Define ROI series, parcel homogeneity, Pearson/Fisher-Z FC and covariates. Distinguish from voxelwise ReHo. |
+| Population/sample (p. 12) | Replace 7–64/884 with reported under-12 cohort; disclose N=193 is not independently verified and group split unavailable. |
+| Methods/analysis (pp. 10–14) | Describe Schaefer-200/Yeo-7 and reported statistics; no claims for missing methods. |
+| Ethics, references and schedule (pp. 14–19) | Retain secondary-data ethics; align references, workflow diagram and timeline. |
 
-## Candidate title paths (not approved)
-- Comparative: Analysis of resting-state brain functional connectivity in autism spectrum disorder and typically developing controls using the Schaefer atlas and ABIDE-I.
-- Descriptive fallback: Exploratory analysis of resting-state functional connectivity in a small NYU autism sample from ABIDE-I using the Schaefer atlas.
+## Original commitments proposed for removal
+ReHo, fALFF, SSAE + Softmax, SHAP, Integrated Gradients, GradientSHAP, DeepLIFT, LIME, ROAR, XAI-guided atlas redefinition, AAL/Brodmann comparison and primary ADOS association. FreeSurfer structural analysis and Intrinsic Ignition should not be in the core proposal.
 
-The comparative path is preferred only if original two-group evidence can be recovered and validated. The descriptive fallback is a material reduction in scope and may not meet thesis expectations.
-
-## Before final rewriting
-Recover original multisite result tables and cohort manifest; verify processed counts and methods. Obtain explicit supervisor approval for scope, title and hypotheses. Then write the full proposal using approved evidence, not the original unexecuted methods.
+This scope reduction changes the approved novelty and must be approved by the supervisor. If these original methods remain mandatory, they cannot be claimed as completed and require new execution/data.
