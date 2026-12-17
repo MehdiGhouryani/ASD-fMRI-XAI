@@ -1,30 +1,27 @@
-# Proposal revision map
+# Proposal revision map — professor's 12 requirements
 
-**Status:** exact change matrix prepared; supervisor approval pending; no proposal text rewritten.
+The approved scope is preserved. No core method is proposed for removal, and the approved title remains unchanged.
 
-Start with:
-- Exact proposal change matrix: docs/PROPOSAL_CHANGE_MATRIX.md — current wording, planned replacement, rationale and evidence limits for every proposal section.
-- Readiness review: docs/PROPOSAL_READINESS_REVIEW.md — full evidence reconciliation and decision options.
-- Requirements: docs/REQUIREMENTS.md — original approved/supervisor requirements and disposition.
-- Protocol: docs/PROTOCOL.md — current decisions and approval state.
-- Evidence registry: docs/EVIDENCE.md — verified, report-only and metadata-only evidence.
+Use these documents:
+- [Professor requirements audit](PROFESSOR_REQUIREMENTS_AUDIT.md): deep evidence review and status of each of the 12 points.
+- [Proposal correction matrix](PROPOSAL_CHANGE_MATRIX.md): exact section-by-section edits.
+- [Readiness review](PROPOSAL_READINESS_REVIEW.md): cohort reconciliation, current blockers and evidence limits.
+- [Requirements](REQUIREMENTS.md): professor's requirements and acceptance conditions.
+- [Protocol](PROTOCOL.md): scope and scientific consistency decisions.
 
-## Recommended scope, conditional on approval
+## Editing order
 
-Multisite Schaefer-200/Yeo-7 cortical ROI functional connectivity and parcel homogeneity in children with ASD and typically developing controls.
+1. Correct the cohort/sample flow and ASD/Control separation without inventing final counts.
+2. Specify voxelwise ReHo/KCC and fALFF, including the full-spectrum denominator.
+3. Make SSAE+Softmax the explicit primary classifier and define fold-safe five-fold validation.
+4. Specify SHAP, Integrated Gradients, GradientSHAP and DeepLIFT.
+5. Define ROAR with retraining from scratch and a random-removal baseline.
+6. Specify XAI-map clustering and creation of a new labelled NIfTI atlas.
+7. Add comparison with Schaefer, AAL and Brodmann.
+8. Define functional homogeneity, stability and reproducibility metrics.
+9. Add ADOS association only when valid matched scores are available.
+10. Separate voxelwise and ROI-level analyses and enumerate actual outputs.
 
-The WSL report describes 193 children, but the manifest and ASD/control split are unavailable. The separate NYU ZIP verifies only six ASD BOLD cases and zero controls. Do not merge these runs or claim unverified group results.
+## Current evidence limitation
 
-## Core revisions
-
-1. Replace the title and keywords.
-2. Reframe the problem statement, significance and literature review around multisite FC and parcel homogeneity.
-3. Remove claims of XAI-guided atlas creation and clinical diagnostic utility.
-4. Replace objectives, questions and hypotheses with group-level FC/parcel-homogeneity analyses.
-5. Define ROI-level FC and parcel homogeneity correctly; distinguish parcel homogeneity from voxelwise ReHo.
-6. Rewrite population, sample and QC without inventing the 193-person group split.
-7. Restrict methodology and statistics to the report-described Schaefer-200/Yeo-7 workflow.
-8. Update software, references and timeline.
-9. Keep administrative and ethics sections unless directly affected by the new title/scope.
-
-**Approval gate:** removing original ReHo/fALFF, SSAE, XAI, ROAR and new-atlas commitments materially changes the approved proposal. Do not finalize the revised proposal before supervisor approval.
+The WSL report's N=193 and group split are not independently verifiable. The separate NYU ZIP contains six processed ASD BOLD cases and no controls. The missing voxelwise/model/atlas outputs cannot be claimed as completed. Keep all result statements evidence-backed.
