@@ -21,14 +21,14 @@ Updated: 2026-12-17
 - See existing audit reports and docs/IMPLEMENTATION_REVIEW.md.
 
 ## Active blockers
-1. Recover original Schaefer-200 cohort manifest, output tables and run configuration from the earlier multisite analysis; title-only file search found none of the five named tables in accessible indexed files. This is not proof they do not exist.
+1. Recover original local WSL Schaefer-200 cohort manifest, output tables and run configuration. Exact report filenames are corrected in data/README.md (A_network_fc.csv and B_parcel_homogeneity.csv). Searches of accessible Library and connected Drive did not locate the target outputs; shared folders, unindexed archives and local WSL files may still contain them.
 2. The supplied Drive archive is named abide_t1.zip (~927 MB); contents remain uninspected because of the 256 MiB reader limit. It does not establish access to functional BOLD. Raw scans are only needed if evidence cannot be recovered or reproduced.
 3. Supervisor must approve removing the original XAI/voxelwise/SSAE/re-parcellation objectives and changing title/hypotheses. Owner's continuation authorizes planning, not supervisor approval.
 
 ## Next action
-Request the small original tables and matching cohort manifest listed in data/README.md, validate group counts and outputs, then choose the comparative or descriptive proposal route. No new fMRI analysis or final proposal text is produced yet.
+Recover demographics.csv, site_table.csv and the exact analyzed-cohort manifest first, then A–F tables and original code/configuration from WSL. The recovery command and validation checks are in data/README.md. Validate group counts and outputs, then choose the comparative or descriptive proposal route. No new fMRI analysis or final proposal text is produced yet.
 
 ## Engineering
 - main only.
-- Latest verified CI before this documentation change: 50147428600, success, commit 6f0a96649893fe2c6dcd87b5b95c2f1ff985f263.
+- Latest verified CI before this documentation change: 50148404024, success, commit 34ea1da8969afd281a14196b12aefe5c9d59cf75.
 - CI tests utilities, not scientific outcomes.

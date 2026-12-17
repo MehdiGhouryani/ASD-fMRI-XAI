@@ -40,8 +40,16 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Goal: align proposal to prior verified practical work; minimize reruns. This supersedes the previous full-method implementation plan.
 - Evidence recovery and scope approval are active. Supervisor approval is not recorded.
 - Report pp. 21–30 describes multisite Schaefer-200 homogeneity, FC, OLS, permutations, QC-FC and sensitivity work on a stated 193 children. Underlying tables and processed group counts have not been independently recovered; do not use as confirmed findings.
-- A title-only file search found no independent A_parcel_homogeneity.csv through E_network_permutation.csv. Library listing also did not surface them; mounted Drive was not exhaustively searched.
+- Initial searches did not locate independent multisite tables. A subsequent source check corrected two transposed filenames: A_network_fc.csv and B_parcel_homogeneity.csv (report p. 27).
 - Latest prior CI: 50147428600 (success), commit 6f0a96649893fe2c6dcd87b5b95c2f1ff985f263.
+
+## RECOVERY-001 — multisite source check and retrieval
+- Source: practical report pp. 2, 21, 25–29. Local WSL multisite Schaefer-200 and Colab NYU Schaefer-400 are separate runs.
+- Report identifies demographics.csv, site_table.csv and A_network_fc.csv (28 tests), B_parcel_homogeneity.csv (200), C_global_measures.csv (2), D_edge_fc.csv (19,900), E_network_permutation.csv and F_qcfc.csv. These are reported filenames and design counts, not verified findings.
+- Exact-name Library searches and connected Drive searches for ABIDE/Schaefer/statistical outputs returned no matching files. This does not establish absence from local WSL, unindexed archives or inaccessible folders.
+- The source manifest and actual output tables remain necessary. See data/README.md for the recovery and validation checklist.
+- CI for scope alignment commit 34ea1da8969afd281a14196b12aefe5c9d59cf75: [50148404024](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50148404024), success.
+- No new experimental output or supervisor approval was obtained.
 
 ## Run evidence template
 | Field | Required content |
