@@ -37,5 +37,5 @@
 
 - Only main branch is used.
 - Repository contains code, synthetic tests and aggregate non-identifying audit documents; no raw scans, subject-level arrays or private source data.
-- Latest GitHub Actions run [50164017278](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164017278): compile passed; 10 unit tests passed on the current main commit.
+- Latest GitHub Actions run [50164173935](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164173935): compile passed; 10 unit tests passed.
 - CI checks Python compilation and unit tests only; it does not validate neuroimaging results.

@@ -46,6 +46,6 @@ This file is the source of truth for evidence status. Do not upgrade report-only
 
 ## CI
 
-- Latest CI: [50164017278](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164017278), success on the current main commit 7cfff5106c7730a40bb86000920fe88262587bf5.
+- Latest verified CI: [50164173935](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164173935), success on commit 1daa893cefa9121463a6d899b88c92be81624f8e.
 - Compile: passed. Unit tests: 10 passed.
 - CI checks Python compilation and synthetic tests only; it does not validate neuroimaging science.
