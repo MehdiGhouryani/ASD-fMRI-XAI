@@ -1,30 +1,41 @@
 # Project status
 
-Updated: 2026-12-18
+**Updated:** 2026-12-18  
+**Current phase:** P2 complete — exact proposal change matrix prepared.  
+**Final proposal:** not rewritten; supervisor scope decision pending.
 
-**P1 — Evidence review complete; proposal scope decision ready.** All files supplied in this conversation have been reviewed. The user has no additional source files or local WSL outputs available; no further file retrieval is assumed.
+## Phase status
 
 | Phase | State |
 |---|---|
-| P0 — Review of supplied proposal, report, code, phenotype and ZIP | Complete |
-| P1 — Evidence reconciliation and proposal scope recommendation | Complete with explicit limitations |
-| P2 — Validate report-only multi-site tables | Not possible from supplied files; no new run authorized |
-| P3 — Rewrite proposal | Ready after owner approval of reduced scope |
-| P4 — Final supervisor-aligned cross-check | Pending |
+| P0 — Audit supplied proposal, report, code, metadata and ZIP | Complete |
+| P1 — Evidence and cohort reconciliation | Complete, with unresolved WSL manifest/group split |
+| P2 — Exact proposal change matrix and recommended scope | Complete |
+| P3 — Supervisor approval of reduced scope | Pending |
+| P4 — Rewrite approved proposal | Blocked by P3 |
+| P5 — Final supervisor-aligned consistency review | Pending |
 
-## Core conclusion
-- The practical report describes a WSL multi-site Schaefer-200/Yeo-7 analysis on 193 children under 12, but the exact ASD/control split, analyzed-subject manifest and A–F tables are absent. Treat these methods/results as report-only, not independently validated.
-- The separate NYU ZIP verifies only 6 processed fMRI cases (6 ASD, 0 controls), 6 time-series arrays (176×400) and 6 raw Pearson FC matrices (400×400). overall_report.txt explicitly confirms classification was skipped.
-- Do not combine the two runs or claim group effects from the NYU ZIP.
-- Full Pheno.csv: 1,112 (539/573). Age 7–64 + FILE_ID + FD<=0.2 gives 883 (408/475); omitting the age floor gives 884 (408/476). The reported 193-child cohort is not reproduced: age<=12 + FILE_ID + FD<=0.2 gives 234 (110/124); rater-OK variants give 217, 233 or 216. quality_checked=True is not an explicit CSV column.
-- Candidate scope: multi-site cortical FC and parcel homogeneity using Schaefer-200/Yeo-7. Removal of ReHo/fALFF, SSAE, XAI, ROAR, learned parcellation and atlas comparisons requires supervisor approval.
-- The exact 193-person group split and multi-site numeric results cannot be supplied from the current evidence. No counts, p-values or effects will be invented.
+## Core evidence
 
-## Recommended next step
-Prepare the proposal draft around the report-described multi-site Schaefer-200 work, with N=193 clearly labeled as report-reported and the group split disclosed as unavailable. Keep NYU as a separate technical pilot. If exact group counts and independently verified group statistics are mandatory, the supplied package is insufficient and the proposal must state that limitation.
+- WSL practical report describes a 193-child Schaefer-200/Yeo-7 multisite analysis, but the analyzed-subject manifest, ASD/control split and A–F result tables are absent. Treat these as report-only.
+- Separate NYU ZIP verifies 6 processed BOLD cases (6 ASD, 0 controls), 6 time series (176×400) and 6 raw Pearson FC matrices (400×400). The ZIP says classification was skipped.
+- Pheno.csv contains 1,112 phenotype records (539 ASD, 573 controls). Metadata filters do not reproduce the 193-person report cohort.
+- Do not combine the WSL and NYU runs or claim group results from the NYU ZIP.
+- The proposed reduced scope is Schaefer-200/Yeo-7 FC + parcel homogeneity. Removing ReHo/fALFF, SSAE, XAI, ROAR and new-atlas objectives requires supervisor approval.
+
+## Documents
+
+- Exact section-by-section changes: docs/PROPOSAL_CHANGE_MATRIX.md
+- Full readiness/evidence review: docs/PROPOSAL_READINESS_REVIEW.md
+- Revision map: docs/PROPOSAL_REVISION_MAP.md
+- Requirements: docs/REQUIREMENTS.md
+- Protocol decisions: docs/PROTOCOL.md
+- Evidence registry: docs/EVIDENCE.md
+- Implementation review: docs/IMPLEMENTATION_REVIEW.md
 
 ## Engineering
-- Work exclusively on main.
-- The aggregate phenotype audit includes child-age and rater-QC scenarios; synthetic tests cover those paths.
-- Latest GitHub Actions run [50159714586](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50159714586): compile passed; 10 unit tests passed.
-- CI validates code and documentation only, not neuroimaging results.
+
+- Only main branch is used.
+- Repository contains code, synthetic tests and aggregate non-identifying audit documents; no raw scans, subject-level arrays or private source data.
+- Latest verified CI before this documentation update: [50159852333](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50159852333), success.
+- CI checks Python compilation and unit tests only; it does not validate neuroimaging results.

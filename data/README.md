@@ -1,19 +1,20 @@
-# Data and evidence
+# Data availability and privacy
 
-All user-supplied project files currently available have been reviewed. The user has no additional local WSL outputs or source files to provide; the current proposal decision must use this evidence package only.
+All files currently available from the user's supplied project materials have been reviewed. The user has no additional source data or output files to provide. Do not repeatedly request the missing files.
 
-## Primary and secondary runs
-- Primary candidate: WSL multi-site Schaefer-200/Yeo-7 child analysis, N=193 as stated in the practical report. The cohort manifest, ASD/control split and A–F tables are absent.
-- Separate technical pilot: NYU Schaefer-400 ZIP, 6 ASD and 0 controls. Do not merge the runs.
+## Separate runs
 
-## Missing multi-site artifacts
-The practical report names demographics.csv, site_table.csv, A_network_fc.csv, B_parcel_homogeneity.csv, C_global_measures.csv, D_edge_fc.csv, E_network_permutation.csv and F_qcfc.csv. None is present in the supplied ZIP or other supplied files. The exact 193-person manifest is also absent. The user has confirmed no further source files are available; do not repeatedly request them.
+- **WSL multisite:** the practical report describes 193 children under 12 and a Schaefer-200/Yeo-7 analysis. The exact cohort manifest, ASD/control split, source code and A–F output tables are unavailable. These details remain report-only.
+- **NYU pilot:** the supplied ZIP verifies 6 processed ASD BOLD cases and 0 controls, with six Schaefer-400 time series and six Pearson FC matrices. This is not a two-group cohort.
 
-## Cohort audit
-See reports/audits/phenotype_cohort_audit.md. The 193-person count cannot be reproduced from supplied phenotype metadata. The simple under-12 + FILE_ID + FD<=0.2 filter gives 234 (110 ASD, 124 controls); QC-rater variants do not yield 193. PCP quality_checked=True is not an explicit field in the supplied CSV.
+## Missing WSL artifacts
 
-## Existing NYU output
-See reports/audits/preliminary_archive_audit.md. The ZIP contains six ASD-only BOLD cases and no control BOLD results. It supports a technical FC pilot only.
+The report names demographics.csv, site_table.csv, A_network_fc.csv, B_parcel_homogeneity.csv, C_global_measures.csv, D_edge_fc.csv, E_network_permutation.csv and F_qcfc.csv. None is present in the supplied package. The 193-person analyzed-subject manifest is also absent.
 
-## Storage
-The public GitHub repository stores code, tests, aggregate non-identifying audits and proposal documentation. Do not publish raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents or credentials.
+## Metadata limits
+
+The phenotype audit is in reports/audits/phenotype_cohort_audit.md and .json. The under-12 + FILE_ID + FD <=0.2 metadata filter gives 234 candidates (110 ASD, 124 controls); rater-QC variants give 217, 233 or 216. These counts do not prove image availability or processing and do not reproduce N=193. PCP quality_checked=True is not an explicit field in the supplied phenotype CSV.
+
+## Privacy
+
+This public repository stores source code, tests, aggregate non-identifying audits and documentation only. Never publish raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents, credentials, cache files or individual anatomical previews. Keep such materials in approved private storage.

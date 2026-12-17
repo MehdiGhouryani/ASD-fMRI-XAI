@@ -1,4 +1,4 @@
-# Private and large inputs
+# Private and large research inputs
 data/*
 !data/README.md
 private/
@@ -48,11 +48,18 @@ reports/runs/
 *.key
 license.txt
 
-# Runtime
+# Python/runtime/build artifacts
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 .ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
 .DS_Store
+Thumbs.db

@@ -1,22 +1,34 @@
-# Revision requirements — original commitments and evidence-based disposition
+# Requirements and evidence disposition
 
-The original proposal and supervisor review remain the baseline. The owner's direction is to align the proposal with existing practical work and real evidence, not to invent missing results. Removing original core commitments requires supervisor approval.
+The approved proposal and supervisor feedback are the baseline. This register distinguishes what was originally required from what the supplied evidence actually supports. Removing original core objectives requires supervisor approval.
 
-| ID | Original requirement / issue | Evidence-based disposition |
-|---|---|---|
-| R01 | Sample size 884 (408/476), age 7–64 | Metadata gives 883 if age>=7, or 884 if one 6.47-year-old control is included. Report describes a separate 193-child cohort; group split unavailable. |
-| R02 | Title, aims and scope | Candidate reduced scope: multisite Schaefer-200/Yeo-7 cortical FC and parcel homogeneity. Approval required. |
-| R03 | Voxelwise ReHo/KCC | No maps or code/output; not interchangeable with parcel homogeneity. Proposed removal. |
-| R04 | Voxelwise fALFF | No maps or code/output. Report describes band-pass data; fALFF needs a valid total-spectrum denominator. Proposed removal. |
-| R05 | ROI FC and parcel homogeneity | Six NYU ASD-only FC matrices verified; multi-site Schaefer-200 FC/homogeneity described in report only. |
-| R06 | SSAE + Softmax | No implementation or metrics. NYU Logistic Regression coded but explicitly skipped. Proposed removal. |
-| R07 | SHAP, IG, GradientSHAP, DeepLIFT/LIME | No attribution outputs. Proposed removal. |
-| R08 | ROAR | No retraining or random-baseline outputs. Proposed removal. |
-| R09 | XAI-guided new regions | Only fixed Schaefer atlases evidenced. Proposed removal. |
-| R10 | Schaefer/AAL/Brodmann comparison | No comparison outputs. Proposed removal. |
-| R11 | Cross-pipeline reproducibility and confound handling | WSL OLS/QC-FC/permutation and sensitivity are report-only; CPAC pipeline described. No verified cross-pipeline result. |
-| R12 | ADOS association | Fields exist, but no matched 193 manifest or association output. Exclude from primary aims. |
-| R13 | Real tables/maps/results | NYU integrity outputs exist; multi-site tables absent. Report only verified artifacts. |
+| ID | Original requirement / issue | Evidence status | Proposed disposition |
+|---|---|---|---|
+| R01 | N=884 (408 ASD / 476 control), age 7–64 | Metadata gives 883 if age >=7; 884 only if one 6.47-year-old control is included. | Replace with pediatric cohort criteria; final processed N and split remain unknown. |
+| R02 | Voxelwise BOLD functional maps | No voxelwise output maps in supplied ZIP. | Remove from reduced-scope candidate. |
+| R03 | ReHo using KCC and 26 neighbours | No ReHo code/maps/results. | Remove; never substitute parcel homogeneity. |
+| R04 | fALFF | No fALFF code/maps/results; report describes band-pass data. | Remove; full-spectrum denominator is not evidenced. |
+| R05 | Functional connectivity | Six NYU ASD-only FC matrices verified; WSL Schaefer-200 FC described in report only. | Retain only as the core candidate method; disclose evidence status. |
+| R06 | SSAE + Softmax | No implementation or metrics. | Remove only with supervisor approval. |
+| R07 | SHAP, IG, GradientSHAP, DeepLIFT and LIME | No attribution outputs. | Remove only with supervisor approval. |
+| R08 | ROAR | No feature-deletion/retraining or random-baseline outputs. | Remove only with supervisor approval. |
+| R09 | XAI-guided new regions | Only fixed Schaefer atlases evidenced. | Remove new-boundary claim. |
+| R10 | AAL/Brodmann comparison | No comparison outputs. | Remove. |
+| R11 | Cross-pipeline consistency | WSL report describes CPAC; no verified DPARSF/CCS comparison outputs. | Remove cross-pipeline claim. |
+| R12 | ADOS association | Fields exist; no matched 193 manifest or association output. Reliable child-candidate scores are ASD-only. | Exclude as primary objective. |
+| R13 | Actual tables/maps/results | NYU integrity outputs exist; WSL A–F tables absent. | Do not claim missing numerical results. |
+| R14 | Parcel homogeneity | Described for Schaefer-200 WSL run; no source table supplied. | Candidate retained metric, report-only. |
+| R15 | Network FC / Yeo-7 | Described for WSL run; no source table supplied. | Candidate retained metric, report-only. |
+| R16 | Motion/site confound control | OLS, FDR, within-site permutation and QC-FC described in report only. | Keep in candidate methods only with explicit report-only status. |
+| R17 | FreeSurfer / Intrinsic Ignition | Structural/dynamic extras in practical report; not part of the core candidate method. | Exclude from proposal core. |
 
-## Sources
-Proposal: title p. 1; problem pp. 3–4; novelty/objectives pp. 7–8; questions/hypotheses pp. 8–9; definitions pp. 9–10; methods/sample pp. 10–14. Practical report: child cohort pp. 5–7; multi-site FC methods pp. 21–27; statistical methods pp. 26–29; NYU classification pp. 28–30; Intrinsic Ignition as next step pp. 30–32.
+## Required consistency
+
+- ReHo is voxelwise local Kendall concordance; parcel homogeneity is a parcel summary based on pairwise voxel-series correlation. They are not interchangeable.
+- fALFF requires a defensible total-spectrum denominator; a band-pass-only derivative is insufficient.
+- Schaefer-200 is fixed atlas parcellation, not an XAI-learned ASD-specific atlas.
+- NYU Schaefer-400 is a separate run and must not be merged with WSL Schaefer-200.
+- N=193 and its group split are report-only until a matching manifest is available.
+- No classification metrics are available from the six-case NYU BOLD run.
+
+See docs/PROPOSAL_CHANGE_MATRIX.md for the exact section-by-section changes.
