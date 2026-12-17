@@ -29,6 +29,7 @@ Updated: 2026-12-17
 Recover demographics.csv, site_table.csv and the exact analyzed-cohort manifest first, then A–F tables and original code/configuration from WSL. The recovery command and validation checks are in data/README.md. Validate group counts and outputs, then choose the comparative or descriptive proposal route. No new fMRI analysis or final proposal text is produced yet.
 
 ## Engineering
+- Added `scripts/audit_multisite_outputs.py` and five synthetic tests to prepare evidence intake; no recovered multisite data were processed. Check counts are report-derived expectations, not findings.
 - main only.
-- Latest verified CI before this documentation change: 50148404024, success, commit 34ea1da8969afd281a14196b12aefe5c9d59cf75.
+- Latest verified CI before this change: 50148994557, success, commit 6f9b7f80b385d6a156b1938e851dfc2d83308e10.
 - CI tests utilities, not scientific outcomes.

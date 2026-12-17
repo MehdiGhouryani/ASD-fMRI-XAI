@@ -46,3 +46,19 @@ Provide accessible 4D BOLD derivatives and provenance, matching phenotype, motio
 Keep participant-level records, raw scans, subject-linked arrays and private documents in authorized Drive storage. GitHub stores code, tests, aggregate non-identifying evidence and approved reports. Do not publish raw clinical data or private sharing links.
 
 Use `python scripts/audit_phenotype.py /path/to/Pheno.csv` for aggregate metadata counts; this is not a physical-scan audit.
+
+## Run the structural audit
+
+After recovering the original CSVs in a single run directory (do not mix runs):
+
+```bash
+python scripts/audit_multisite_outputs.py /path/to/one_run --output private/multisite_audit.json
+```
+
+To count the analyzed cohort, supply its private manifest and explicit column/label mapping. For example, only if the manifest really uses SUB_ID, DX_GROUP and codes 1=ASD, 2=Control:
+
+```bash
+python scripts/audit_multisite_outputs.py /path/to/one_run --manifest /path/to/cohort.csv --id-column SUB_ID --group-column DX_GROUP --asd-label 1 --control-label 2 --output private/multisite_audit.json
+```
+
+The audit records hashes, coverage and potential structural issues, not individual rows or significance. It does not certify methods, data provenance, or validity of the reported 193-child cohort. A different schema needs manual review. Five synthetic tests cover missing tables, probability checks, row counts, duplicates/conflicts and single-group data.

@@ -51,6 +51,13 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - CI for scope alignment commit 34ea1da8969afd281a14196b12aefe5c9d59cf75: [50148404024](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50148404024), success.
 - No new experimental output or supervisor approval was obtained.
 
+## TOOL-001 — multisite output intake
+- Utility: scripts/audit_multisite_outputs.py; tests: tests/test_multisite_audit.py.
+- Checks one directory for the eight report-named CSVs, expected design row counts, malformed/identical rows, recognized probability fields and file hashes.
+- Optional explicit manifest mapping checks unique analyzed subjects, ASD/control counts, conflicts and single-group input; never exports subject identifiers.
+- Synthetic fixtures are not real findings. No original multisite tables have been recovered, and scientific validation is pending.
+- Prior CI for recovery documentation commit 6f9b7f80b385d6a156b1938e851dfc2d83308e10: 50148994557, success.
+
 ## Run evidence template
 | Field | Required content |
 |---|---|
