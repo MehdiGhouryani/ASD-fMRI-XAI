@@ -1,34 +1,41 @@
-# Requirements and evidence disposition
+# Requirements — professor's 12 points
 
-The approved proposal and supervisor feedback are the baseline. This register distinguishes what was originally required from what the supplied evidence actually supports. Removing original core objectives requires supervisor approval.
+**Scope rule:** preserve the approved proposal. Do not remove or replace ReHo, fALFF, SSAE+Softmax, XAI, ROAR, XAI-guided region definition, atlas comparisons, stability or conditional ADOS analysis.
 
-| ID | Original requirement / issue | Evidence status | Proposed disposition |
+| ID | Professor requirement | Proposal correction | Evidence status |
 |---|---|---|---|
-| R01 | N=884 (408 ASD / 476 control), age 7–64 | Metadata gives 883 if age >=7; 884 only if one 6.47-year-old control is included. | Replace with pediatric cohort criteria; final processed N and split remain unknown. |
-| R02 | Voxelwise BOLD functional maps | No voxelwise output maps in supplied ZIP. | Remove from reduced-scope candidate. |
-| R03 | ReHo using KCC and 26 neighbours | No ReHo code/maps/results. | Remove; never substitute parcel homogeneity. |
-| R04 | fALFF | No fALFF code/maps/results; report describes band-pass data. | Remove; full-spectrum denominator is not evidenced. |
-| R05 | Functional connectivity | Six NYU ASD-only FC matrices verified; WSL Schaefer-200 FC described in report only. | Retain only as the core candidate method; disclose evidence status. |
-| R06 | SSAE + Softmax | No implementation or metrics. | Remove only with supervisor approval. |
-| R07 | SHAP, IG, GradientSHAP, DeepLIFT and LIME | No attribution outputs. | Remove only with supervisor approval. |
-| R08 | ROAR | No feature-deletion/retraining or random-baseline outputs. | Remove only with supervisor approval. |
-| R09 | XAI-guided new regions | Only fixed Schaefer atlases evidenced. | Remove new-boundary claim. |
-| R10 | AAL/Brodmann comparison | No comparison outputs. | Remove. |
-| R11 | Cross-pipeline consistency | WSL report describes CPAC; no verified DPARSF/CCS comparison outputs. | Remove cross-pipeline claim. |
-| R12 | ADOS association | Fields exist; no matched 193 manifest or association output. Reliable child-candidate scores are ASD-only. | Exclude as primary objective. |
-| R13 | Actual tables/maps/results | NYU integrity outputs exist; WSL A–F tables absent. | Do not claim missing numerical results. |
-| R14 | Parcel homogeneity | Described for Schaefer-200 WSL run; no source table supplied. | Candidate retained metric, report-only. |
-| R15 | Network FC / Yeo-7 | Described for WSL run; no source table supplied. | Candidate retained metric, report-only. |
-| R16 | Motion/site confound control | OLS, FDR, within-site permutation and QC-FC described in report only. | Keep in candidate methods only with explicit report-only status. |
-| R17 | FreeSurfer / Intrinsic Ignition | Structural/dynamic extras in practical report; not part of the core candidate method. | Exclude from proposal core. |
+| R01 | Exact ASD/Control sample counts and separate data | Cohort flow, inclusion/exclusion and separate group manifests; no unsupported final N | WSL N=193 split/manifest missing; NYU 6/0 |
+| R02 | ReHo KCC, 26-neighbourhood | Full voxelwise method and per-subject NIfTI maps | No code/maps |
+| R03 | Voxelwise fALFF and group comparison | Full-spectrum denominator, unfiltered input and voxelwise group statistics | No code/maps; report's band-pass derivative is unsuitable for denominator |
+| R04 | SSAE+Softmax | Specify one primary architecture and five-fold evaluation | No implementation; NYU Logistic Regression skipped |
+| R05 | SHAP, IG, GradientSHAP, DeepLIFT | Explicitly define all four on the SSAE+Softmax model | No attribution outputs |
+| R06 | ROAR vs random deletion | Progressive feature removal, retraining from scratch, random baseline | No ROAR outputs |
+| R07 | XAI-based new brain regions | Spatial clustering of voxelwise attribution maps and labelled NIfTI | No new atlas |
+| R08 | Schaefer/AAL/Brodmann comparison | Common-space atlas comparison with quantitative metrics | No comparison outputs |
+| R09 | Homogeneity/stability/reproducibility | Define within-region homogeneity, split-half/bootstrap/fold/site reproducibility | No new-region validation outputs |
+| R10 | ADOS association if valid | Conditional reliable-score association with module/scoring harmonization | Metadata-only; six NYU ASD cases have valid Module 3 scores |
+| R11 | Voxelwise vs ROI levels | Separate ReHo/fALFF from ROI-FC and parcel homogeneity | Current report is ROI/parcel level, not voxelwise |
+| R12 | Actual code/maps/tables/plots/numbers | Enumerated deliverables and output manifest | WSL tables absent; NYU ZIP only ROI/FC pilot |
 
-## Required consistency
+## Sample count audit
 
-- ReHo is voxelwise local Kendall concordance; parcel homogeneity is a parcel summary based on pairwise voxel-series correlation. They are not interchangeable.
-- fALFF requires a defensible total-spectrum denominator; a band-pass-only derivative is insufficient.
-- Schaefer-200 is fixed atlas parcellation, not an XAI-learned ASD-specific atlas.
-- NYU Schaefer-400 is a separate run and must not be merged with WSL Schaefer-200.
-- N=193 and its group split are report-only until a matching manifest is available.
-- No classification metrics are available from the six-case NYU BOLD run.
+| Filter | N | ASD | Control |
+|---|---:|---:|---:|
+| Full phenotype | 1,112 | 539 | 573 |
+| Age 7–64 + FILE_ID + FD <=0.2 | 883 | 408 | 475 |
+| FILE_ID + FD <=0.2, no age floor | 884 | 408 | 476 |
+| Age <=12 + FILE_ID + FD <=0.2 | 234 | 110 | 124 |
+| Child candidate + rater 2 OK | 217 | 102 | 115 |
+| Child candidate + rater 3 OK | 233 | 110 | 123 |
+| Child candidate + both raters OK | 216 | 102 | 114 |
+| WSL report cohort | 193 | Unknown | Unknown |
+| NYU processed BOLD | 6 | 6 | 0 |
 
-See docs/PROPOSAL_CHANGE_MATRIX.md for the exact section-by-section changes.
+All phenotype filters are metadata-only, not processed-scan counts. The WSL report's PCP quality_checked flag is not present in the supplied CSV.
+
+## Non-negotiable scientific consistency
+- ReHo is voxelwise KCC; parcel homogeneity is a different ROI/parcel measure.
+- fALFF denominator must retain full-spectrum power; band-pass-only input is insufficient.
+- The SSAE input representation must be explicit and compatible with the intended voxelwise XAI maps.
+- All learned preprocessing, feature selection, SSAE fitting, attribution references and atlas construction must be fold-safe.
+- No group comparison or classification can be inferred from NYU 6 ASD / 0 Control.

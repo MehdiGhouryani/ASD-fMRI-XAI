@@ -1,24 +1,33 @@
-# Roadmap — proposal alignment with existing evidence
+# Roadmap — professor's 12 requirements
 
-**Constraint:** use only the files already supplied. No new data access, downloads or imaging runs are planned.
+**Scope:** preserve the approved proposal and address only the professor's 12 points. Use only already supplied files; do not request unavailable files or invent results.
 
-| Phase | Task | Exit gate | State |
+| Phase | Work | Exit condition | State |
 |---|---|---|---|
-| P0 | Review proposal, practical report, source, phenotype metadata and NYU ZIP. | All supplied sources inventoried. | Complete |
-| P1 | Reconcile cohort counts, separate WSL/NYU runs, classify verified/report-only/metadata-only claims. | Discrepancies and evidence limits documented. | Complete |
-| P2 | Produce exact proposal change matrix and recommend a defensible scope. | Section-by-section before/after plan ready. | Complete |
-| P3 | Obtain supervisor decision on material scope reduction. | Explicit approval or rejection of reduced scope. | Pending |
-| P4 | Rewrite approved proposal sections in the original institutional format. | Title, rationale, novelty, objectives, hypotheses, variables, sample, methods, statistics, references and timeline aligned. | Blocked by P3 |
-| P5 | Final cross-check against practical report and supervisor requirements. | No unsupported methods, sample counts or results. | Pending |
+| P0 | Audit proposal, report, source code, phenotype files and ZIP | Evidence inventory and limitations | Complete |
+| P1 | Reconcile cohort and distinguish WSL/NYU runs | Exact counts separated into verified, report-only and metadata-only | Complete; WSL manifest missing |
+| P2 | Translate professor's 12 points into proposal edits | Detailed correction matrix without scope deletion | Complete |
+| P3 | Specify methods precisely: ReHo/fALFF, SSAE, XAI, ROAR, clustering, atlas validation, ADOS | Reproducible protocol and feature/data definitions | Next |
+| P4 | Implement analysis modules and synthetic/unit tests | Code for each required stage | Not started |
+| P5 | Execute on valid subject-level BOLD with both groups | Processed manifest, maps, tables and actual numeric results | Blocked by current data package |
+| P6 | Package results and correct proposal text | All claims backed by code and outputs | Pending |
 
-## Candidate scope for P3
-
-Schaefer-200/Yeo-7 multisite cortical ROI functional connectivity and parcel homogeneity, with report-described covariate adjustment and motion/site QC. This is conditional on supervisor approval and must disclose that the 193-person manifest, group split and A–F output tables are unavailable.
+## Required analysis modules
+1. Cohort manifest and separate ASD/Control inventories.
+2. Voxelwise ReHo (KCC, 26 neighbours) and fALFF (full-spectrum denominator).
+3. Separate ROI-FC and parcel-homogeneity branch.
+4. SSAE pretraining/fine-tuning + Softmax, five-fold CV and leakage prevention.
+5. SHAP, Integrated Gradients, GradientSHAP and DeepLIFT.
+6. ROAR with retraining from scratch and random deletion baseline.
+7. Spatial clustering of XAI maps and new labelled NIfTI atlas.
+8. Comparison with Schaefer, AAL and Brodmann.
+9. Homogeneity, split-half/bootstrap/fold/site stability and reproducibility.
+10. ADOS association only for valid matched/reliable scores.
 
 ## Stop conditions
-
-- Do not continue trying to recover files the user has said are no longer accessible.
-- Do not substitute phenotype-only counts for processed BOLD counts.
-- Do not combine the WSL report cohort with the NYU 6-case pilot.
-- Do not claim ReHo, fALFF, SSAE, XAI, ROAR, new-atlas or classifier results.
-- If the supervisor requires the original methods or independently verified group results, the present evidence package cannot satisfy that requirement.
+- Do not claim N=193 as verified or invent its group split.
+- Do not use NYU 6 ASD/0 Control for group inference or classifier metrics.
+- Do not call parcel homogeneity ReHo.
+- Do not calculate fALFF from band-pass-only data.
+- Do not claim missing maps, model metrics, XAI, ROAR or atlas outputs.
+- Do not commit raw or participant-level data to public GitHub.

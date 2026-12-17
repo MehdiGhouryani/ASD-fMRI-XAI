@@ -1,51 +1,51 @@
 # Evidence registry
 
-This file is the source of truth for evidence status. Do not upgrade report-only or metadata-only claims to verified results.
+## E01 — approved proposal
+- Source: supplied 19-page \`کیمیاعلیجانی-پروپوزال.pdf\`.
+- Scope: voxelwise ReHo/fALFF, SSAE+Softmax, XAI, ROAR, XAI-guided parcellation, atlas comparison, stability and conditional ADOS.
+- Status: approved research scope; no proposal rewrite has been performed.
 
-## AUDIT-001 — NYU results ZIP (verified archive inspection)
+## E02 — practical report, WSL multisite pipeline
+- Source: supplied 35-page \`گزارش.pdf\`.
+- Describes N=193 children <=12, PCP quality_checked=True, Schaefer-200/Yeo-7, parcel homogeneity, FC/Fisher-Z, OLS/FDR, 5,000 within-site permutations and QC-FC.
+- Missing: exact analyzed-subject manifest, ASD/Control split, WSL source code and A–F result tables.
+- Status: report-only, not independently reproducible from supplied files.
 
-- Source: supplied ABIDE_NYU_results.zip.
-- SHA-256: 8bfee8b771285d2ef160fd2cfa0d7328082693cec92c7e24f2f42557c0d1a025
-- Audit: reports/audits/preliminary_archive_audit.md and .json.
-- Result: 6 processed fMRI cases (6 ASD, 0 controls); six time series (176×400); six raw Pearson FC matrices (400×400); ASD mean FC only.
-- overall_report.txt explicitly says classification skipped.
-- No ReHo/fALFF, SSAE, XAI, ROAR, group comparison or new atlas outputs.
-- Scope: integrity/descriptive audit only, not a clinical or between-group result.
+## E03 — phenotype metadata
+- Source: \`Pheno.csv\` and byte-identical \`Phenotypic_V1_0b_preprocessed1.csv\`.
+- N=1,112 (539 ASD/573 Control).
+- Age 7–64 + FILE_ID + FD<=0.2: 883 (408/475); no age floor: 884 (408/476).
+- Pediatric age<=12 + FILE_ID + FD<=0.2: 234 (110/124); rater variants: 217, 233, 216.
+- No PCP quality_checked column; metadata counts do not prove processed scans.
+- ADOS reliable counts in pediatric candidate: ADOS_TOTAL 82 ASD/0 Control; Gotham total/severity 86 ASD/0 Control.
 
-## AUDIT-002 — phenotype metadata (verified metadata counts)
+## E04 — NYU results ZIP
+- Source: \`ABIDE_NYU_results.zip\`.
+- SHA-256: \`8bfee8b771285d2ef160fd2cfa0d7328082693cec92c7e24f2f42557c0d1a025\`.
+- 86 files; 135 phenotype records (61/74); 6 processed fMRI cases (6 ASD/0 Control).
+- 6 ROI series (176x400), 6 raw Pearson FC matrices (400x400), one ASD mean FC matrix.
+- No voxelwise ReHo/fALFF, SSAE, XAI, ROAR, new atlas, control FC, group statistics or classification metrics.
+- The 193 reported in this ZIP is the count of T1 NIfTI files discovered, not processed BOLD subjects.
 
-- Source: supplied Pheno.csv and duplicate Phenotypic_V1_0b_preprocessed1.csv.
-- Audit utility: scripts/audit_phenotype.py; tests: tests/test_phenotype_audit.py.
-- Report: reports/audits/phenotype_cohort_audit.md and .json.
-- Full metadata: 1,112 (539 ASD, 573 controls).
-- Age 7–64 + FILE_ID + FD <=0.2 gives 883 (408/475); omitting the age floor gives 884 (408/476).
-- Age <=12 + FILE_ID + FD <=0.2 gives 234 (110/124); rater-QC variants give 217, 233 or 216.
-- The report's N=193 and its group split cannot be reproduced from supplied files.
-- FILE_ID and phenotype QC do not prove that the corresponding BOLD scan was downloaded, processed or retained.
+## E05 — supplied t1.py
+- Static parse fails at empty except block (line 114); after minimal repair, a second syntax error appears at the unterminated warning f-string (line 371).
+- References undefined \`report\` and \`report_text\`; no explicit results-directory initialization.
+- Contains Schaefer-400 ROI extraction and Logistic Regression, not SSAE.
+- No TR, temporal filter, confounds or sample mask are supplied in the saved extraction cache.
+- ZIP says classification was skipped.
 
-## REPORT-001 — WSL multisite analysis (report-only)
+## E06 — Drive archive metadata
+- File name: \`abide_t1.zip\`; size 926,821,217 bytes.
+- Raw content download rejected by the available transfer limit; contents uninspected.
+- Do not count it as usable BOLD or ReHo/fALFF input without verifying its contents.
 
-- Source: practical report, pages 5–7 and 21–29.
-- Describes N=193 children with AGE_AT_SCAN <=12, Schaefer-200/Yeo-7, parcel homogeneity, FC/Fisher-Z, 28 network measures, OLS, FDR, 5,000 within-site permutations and QC-FC.
-- Exact cohort manifest, ASD/control split, source code and A–F output tables are absent.
-- All methods and numeric claims remain report-only.
+## E07 — GitHub repository
+- Main branch contains documentation, three aggregate audit scripts and synthetic tests.
+- No executable scientific pipeline for the professor's missing analyses.
+- CI tests code integrity only; it does not validate scientific outputs.
 
-## CODE-001 — supplied t1.py (static review)
-
-- Review: docs/IMPLEMENTATION_REVIEW.md.
-- Contains syntax/runtime blockers; provenance relative to the ZIP is unverified.
-- NYU Schaefer-400 FC pipeline; raw Pearson; Logistic Regression coded but skipped.
-- No ReHo/fALFF/SSAE/XAI/ROAR/new-atlas implementation is evidenced.
-
-## SCOPE-001 — reduced proposal candidate
-
-- Candidate: multisite Schaefer-200/Yeo-7 cortical FC + parcel homogeneity.
-- Original ReHo/fALFF, SSAE, XAI, ROAR, new parcellation and atlas-comparison commitments are proposed for removal, not marked complete.
-- Material change to approved scope and novelty; supervisor approval required.
-- Exact changes: docs/PROPOSAL_CHANGE_MATRIX.md.
-
-## CI
-
-- Latest verified CI: [50164173935](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164173935), success on commit 1daa893cefa9121463a6d899b88c92be81624f8e.
-- Compile: passed. Unit tests: 10 passed.
-- CI checks Python compilation and synthetic tests only; it does not validate neuroimaging science.
+## Evidence labels
+- Verified: direct file/array/metadata inspection.
+- Report-only: described in the practical report but source outputs/manifest absent.
+- Metadata-only: phenotype eligibility and clinical score counts.
+- Missing/unexecuted: no output file or executed result supplied.

@@ -1,17 +1,19 @@
 # Working instructions
 
-- Start with PROJECT_STATUS.md, ROADMAP.md, docs/PROPOSAL_CHANGE_MATRIX.md and docs/REQUIREMENTS.md.
-- Use only the files already supplied. The user has no further data or output files to provide; do not ask for unavailable files, download substitute data or infer missing results.
-- Preserve the original approved proposal as the baseline. The recommended reduced scope is not approved until the supervisor explicitly accepts it.
-- Do not rewrite the final proposal before the scope-approval gate.
-- Distinguish verified archive outputs, report-only claims, metadata-only eligibility counts, code-only methods and planned/unexecuted methods.
-- Never fabricate sample sizes, group splits, accuracy, p-values, effect sizes, maps or clinical associations.
-- Never combine WSL Schaefer-200 and NYU Schaefer-400 cohorts.
-- Work exclusively on main. Check the current parent SHA before commits; do not create branches or PRs unless the owner changes this rule.
-- Keep the repository compact: source scripts, synthetic tests, aggregate audits and one clear document per purpose. Avoid duplicate reports and generated artifacts.
-- Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents, credentials, caches and individual anatomical previews out of this public repository.
-- Preserve the distinction between voxelwise ReHo/fALFF and ROI/parcel metrics.
-- If future model training is approved, split by subject before fitting transforms, feature selection, imputation, confound regression, harmonization, pretraining, tuning, XAI backgrounds or learned atlases. Keep outer test data untouched.
-- Use reproducible scripts/configuration, deterministic seeds, versioned manifests and resumable processing.
-- GitHub Actions is for lightweight compile, lint and integrity checks, not full fMRI processing.
-- Update PROJECT_STATUS.md and docs/EVIDENCE.md after each completed gate. Keep comments and logs concise.
+- The approved proposal and professor's 12 requirements are authoritative.
+- Never remove ReHo, fALFF, SSAE+Softmax, the four required XAI methods, ROAR, XAI-guided region redefinition, atlas comparisons, stability/reproducibility or conditional ADOS.
+- Keep the approved title unless the supervisor explicitly requests a title change.
+- Do not repeat the prior reduced-scope recommendation.
+- Use only files already supplied. Do not ask for unavailable files, download substitute data or invent results.
+- Separate verified NYU outputs, report-only WSL claims, metadata-only counts and planned/unexecuted methods.
+- Never merge WSL N=193 and NYU 6/0 cohorts.
+- Never state N=193 or a group split as verified without the analyzed-subject manifest.
+- Keep voxelwise ReHo/fALFF distinct from ROI-FC and parcel homogeneity.
+- fALFF requires full-spectrum denominator information; do not use band-pass-only data for that denominator.
+- Keep all fitted transforms, feature selection, SSAE training, XAI references and learned atlas construction inside training folds.
+- ROAR must retrain from scratch after feature deletion and include a random-deletion baseline.
+- Do not claim cross-pipeline reproducibility without outputs from multiple pipelines.
+- ADOS analysis requires valid subject matching, reliable scores and harmonized modules; otherwise mark unavailable/underpowered.
+- Work on main only; inspect the current parent SHA before every commit.
+- Keep public GitHub free of raw scans, participant-level phenotype/ADOS, subject-linked arrays, individual images, credentials and caches.
+- Update status, roadmap and evidence after each completed milestone. Keep comments/logs concise.

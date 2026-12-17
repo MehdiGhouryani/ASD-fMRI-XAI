@@ -1,34 +1,30 @@
-# Protocol and scope decisions
+# Protocol and decisions
 
-**Current state:** evidence review complete. The recommended reduced scope is not yet approved by the supervisor. No new imaging run, data download or proposal rewrite is authorized in this phase.
+**Authoritative scope:** the approved proposal plus the professor's 12 requirements. The previous suggestion to remove core methods is withdrawn.
 
-| ID | Topic | Current decision/state |
-|---|---|---|
-| D01 | Available data | Use only the files already supplied. The user has no further source data or outputs to provide. |
-| D02 | WSL multisite cohort | 193 children with AGE_AT_SCAN <=12 is report-reported. Exact manifest and ASD/control split are unavailable; not independently verified. |
-| D03 | NYU run | Separate technical pilot: 6 processed ASD BOLD cases, 0 controls. Never merge with WSL. |
-| D04 | Candidate retained method | Schaefer-200/Yeo-7 cortical ROI time series, parcel homogeneity, FC/Fisher-Z, network summaries and report-described multisite statistics. Report-only until source tables are independently checked. |
-| D05 | Preprocessing | Report describes CPAC/PCP, MNI152, 0.01–0.1 Hz band-pass and GSR disabled. Do not claim DPARSF/CCS comparison without evidence. |
-| D06 | ReHo/fALFF | No outputs. Parcel homogeneity is not ReHo; band-pass data do not establish the full-spectrum fALFF denominator. |
-| D07 | Classifier | Original proposal specifies SSAE + Softmax. NYU Logistic Regression was coded but skipped. No valid classifier metrics exist in supplied outputs. |
-| D08 | XAI/ROAR | No attribution maps, ROAR retraining or random-baseline outputs. |
-| D09 | Atlas | Schaefer-200/400 are fixed atlases. No XAI-guided new boundaries or AAL/Brodmann comparison exists. |
-| D10 | ADOS | Metadata exists but no matched 193-person manifest or association analysis. Reliable scores in the simple child candidate are ASD-only; not a primary objective. |
-| D11 | Structural/dynamic extras | FreeSurfer/T1 and Intrinsic Ignition are outside the core candidate proposal. |
-| D12 | Proposed scope reduction | FC + parcel homogeneity is recommended only if the supervisor explicitly approves the changed novelty and removed objectives. |
-| D13 | Sample wording | Do not state N=193 as independently verified or invent group counts. Use “reported N=193; group split unavailable” until validated. |
-| D14 | Scientific claims | No p-values, effect sizes, accuracy, diagnostic performance, maps or clinical associations without actual outputs. |
+| ID | Decision |
+|---|---|
+| D01 | Preserve ReHo, fALFF, SSAE+Softmax, four required XAI methods, ROAR, new regions, atlas comparisons, stability and conditional ADOS. |
+| D02 | Keep the approved title; no title change is required by the 12-point list. |
+| D03 | Do not invent final sample size or ASD/Control split. |
+| D04 | Keep WSL N=193 separate from NYU data. |
+| D05 | NYU ZIP verifies 6 ASD BOLD cases and 0 controls; it cannot support group inference. |
+| D06 | WSL N=193 is report-only; exact manifest and group split unavailable. |
+| D07 | ReHo/fALFF are voxelwise; FC and parcel homogeneity are ROI/parcel-level. |
+| D08 | fALFF must use a signal retaining full-spectrum power in the denominator. |
+| D09 | SSAE+Softmax is the primary model required by the professor; Logistic Regression is not a substitute. |
+| D10 | All four named XAI methods are required; none can be replaced by LIME or another method. |
+| D11 | ROAR must include retraining from scratch and random deletion baseline. |
+| D12 | New atlas must be derived from voxelwise XAI maps and compared to Schaefer, AAL and Brodmann. |
+| D13 | ADOS is conditional on valid matched scores and harmonized modules. |
+| D14 | No result is reported as completed without code and saved outputs. |
+| D15 | Public GitHub stores code and aggregate non-identifying audits only; no raw scans, participant-level phenotype/ADOS, subject-linked arrays or individual images. |
 
 ## Evidence labels
+- **Verified:** directly inspected NYU ZIP and supplied phenotype files.
+- **Report-only:** WSL multisite N=193 workflow and named A–F tables.
+- **Metadata-only:** phenotype eligibility and ADOS counts.
+- **Missing/unexecuted:** voxelwise maps, SSAE, XAI, ROAR, new atlas and validation outputs.
 
-- **Verified output:** directly inspected files/arrays in the supplied NYU ZIP.
-- **Report-only:** described in the practical report but source code, manifest or result tables are absent.
-- **Metadata-only:** phenotype eligibility counts; does not prove scan availability or processing.
-- **Planned/unexecuted:** present in proposal or code design but no executed result is supplied.
-
-## Stop conditions
-
-- Do not ask the user to upload files they have already said are unavailable.
-- Do not download substitute data or launch new imaging analyses under the current constraint.
-- Do not combine WSL N=193 and NYU N=6.
-- Do not rewrite the final proposal until the reduced scope is approved.
+## Current execution limit
+The available NYU ZIP contains ROI time series and FC matrices, not subject-level 4D BOLD NIfTI; it has no controls. The WSL manifest and result tables are absent. The Drive \`abide_t1.zip\` is 926.8 MB and could not be inspected through the available transfer limit; it is not verified as BOLD. Do not fabricate a complete run from these inputs.
