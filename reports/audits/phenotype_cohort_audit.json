@@ -1,0 +1,32 @@
+{
+  "source_file": "Pheno.csv",
+  "rows": 1112,
+  "groups": {"ASD": 539, "Control": 573, "Unknown": 0},
+  "age_years": {"n": 1112, "min": 6.47, "median": 14.66, "max": 64.0},
+  "mean_framewise_displacement_mm": {"n": 1099, "min": 0.0161, "median": 0.0832, "max": 1.4349},
+  "distinct_site_labels": 20,
+  "selection_scenarios": {
+    "all": {"n": 1112, "groups": {"ASD": 539, "Control": 573, "Unknown": 0}, "age_years": {"n": 1112, "min": 6.47, "median": 14.66, "max": 64.0}},
+    "age_7_64": {"n": 1111, "groups": {"ASD": 539, "Control": 572, "Unknown": 0}, "age_years": {"n": 1111, "min": 7.0, "median": 14.66, "max": 64.0}},
+    "file_id_present": {"n": 1035, "groups": {"ASD": 505, "Control": 530, "Unknown": 0}, "age_years": {"n": 1035, "min": 6.47, "median": 14.53, "max": 64.0}},
+    "fd_le_0_2": {"n": 937, "groups": {"ASD": 424, "Control": 513, "Unknown": 0}, "age_years": {"n": 937, "min": 6.47, "median": 15.0, "max": 64.0}},
+    "age_7_64_file_id_fd_le_0_2": {"n": 883, "groups": {"ASD": 408, "Control": 475, "Unknown": 0}, "age_years": {"n": 883, "min": 7.0, "median": 14.8, "max": 64.0}},
+    "file_id_fd_le_0_2_any_age": {"n": 884, "groups": {"ASD": 408, "Control": 476, "Unknown": 0}, "age_years": {"n": 884, "min": 6.47, "median": 14.8, "max": 64.0}},
+    "age_le_12_file_id_fd_le_0_2": {"n": 234, "groups": {"ASD": 110, "Control": 124, "Unknown": 0}, "age_years": {"n": 234, "min": 6.47, "median": 10.19, "max": 12.0}}
+  },
+  "functional_qc_metadata": {
+    "qc_func_rater_2": {"fail": 51, "ok": 842, "maybe": 207, "missing": 12},
+    "qc_func_rater_3": {"fail": 76, "ok": 1035, "missing": 1}
+  },
+  "valid_clinical_score_counts": {
+    "ADOS_TOTAL": {"ASD": 383, "Control": 32, "Unknown": 0},
+    "ADOS_GOTHAM_TOTAL": {"ASD": 257, "Control": 16, "Unknown": 0},
+    "ADOS_GOTHAM_SEVERITY": {"ASD": 257, "Control": 16, "Unknown": 0}
+  },
+  "interpretation_limits": [
+    "FILE_ID presence is metadata only; it does not prove that the image file is downloaded, readable, or the intended derivative.",
+    "A phenotype-table FD value does not replace image-level QC or verification of preprocessing provenance.",
+    "ADOS variants/modules must not be pooled without a documented harmonization strategy.",
+    "This audit emits aggregate counts only and does not export participant identifiers or rows."
+  ]
+}

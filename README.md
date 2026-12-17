@@ -15,7 +15,9 @@ Compare ASD and typically developing controls using ABIDE-I BOLD data, voxel-wis
 - [Proposal revision map](docs/PROPOSAL_REVISION_MAP.md): proposed chapter structure.
 - [Protocol decisions](docs/PROTOCOL.md): confirmed constraints and open decisions.
 - [Preliminary ZIP audit](reports/audits/preliminary_archive_audit.md): inspection of the supplied NYU results.
+- [Phenotype cohort audit](reports/audits/phenotype_cohort_audit.md): reproducible aggregate cohort counts and the 884/883 discrepancy.
+- [Implementation review](docs/IMPLEMENTATION_REVIEW.md): static review of the supplied t1.py and report.
 - [Data contract](data/README.md): data and storage rules.
 
 ## Data policy
-This repository is public. Keep source code, tests, configurations, aggregate non-identifying tables/figures and reproducibility records here. Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents and credentials in approved Drive storage. Never publish the supplied ZIP as-is. Reviewed group-level outputs may be placed in reports/public/.
+This repository is public. Keep source code, tests, configurations, aggregate non-identifying tables/figures and reproducibility records here. Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents and credentials in approved Drive storage. Never publish raw archives or participant-level outputs. Reviewed group-level outputs may be placed in reports/public/.

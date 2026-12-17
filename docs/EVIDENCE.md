@@ -9,12 +9,25 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Result: six processed fMRI scans, all ASD; no control fMRI results; no ReHo/fALFF/SSAE/XAI/ROAR evidence.
 - Scope: archive integrity and aggregate inventory only, not a scientific experiment.
 
+## AUDIT-002 — full phenotype cohort metadata
+- Source: supplied Pheno.csv; participant-level file remains outside this public repository.
+- Audit utility: scripts/audit_phenotype.py; tests: tests/test_phenotype_audit.py.
+- Aggregate report: reports/audits/phenotype_cohort_audit.md and .json.
+- Result: 1,112 records (539 ASD, 573 controls). Age 7–64 plus FILE_ID present and FD <=0.2 gives 883 (408/475); omitting the age floor gives 884 (408/476), including one 6.47-year-old control.
+- Scope: metadata cohort audit only; actual image presence, derivative provenance and BOLD QC remain unverified.
+
+## CODE-001 — supplied t1.py static review
+- Source: user-provided t1.py; kept outside this public repository.
+- Review: docs/IMPLEMENTATION_REVIEW.md.
+- Result: syntax errors and undefined report variables; NYU-only ROI/FC and exploratory Logistic Regression pipeline; no ReHo/fALFF/SSAE/XAI/ROAR.
+- Scope: static source review; not a new experiment.
+
 ## CI-001 — lightweight repository checks
 - Commit: 6912cb3bd4747f08128a5f4af198fa9746581deb
 - Workflow run: 50140747918
 - Compile: passed
 - Unit tests: 2 passed
-- Scope: utility compilation and synthetic archive tests only; no fMRI analysis executed.
+- Scope: prior utility compilation and synthetic archive tests only; no fMRI analysis executed.
 
 ## Run evidence template
 | Field | Required content |
