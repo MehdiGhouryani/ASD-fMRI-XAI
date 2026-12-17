@@ -18,4 +18,4 @@ Compare ASD and typically developing controls using ABIDE-I BOLD data, voxel-wis
 - [Data contract](data/README.md): data and storage rules.
 
 ## Data policy
-This repository is public. Keep source code, tests, configurations, aggregate non-identifying tables/figures and reproducibility records here. Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents and credentials in approved Drive storage. Never publish the supplied ZIP as-is.
+This repository is public. Keep source code, tests, configurations, aggregate non-identifying tables/figures and reproducibility records here. Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents and credentials in approved Drive storage. Never publish the supplied ZIP as-is. Reviewed group-level outputs may be placed in reports/public/.

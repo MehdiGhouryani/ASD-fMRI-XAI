@@ -25,7 +25,12 @@ Updated: 2026-12-17
 - The ZIP contains no runnable source script or environment manifest. Cached extraction metadata shows no confounds/sample mask supplied and no TR or temporal filter parameters at the extraction stage.
 - One processed scan has unusually high mean absolute off-diagonal FC and should be reviewed, not automatically excluded.
 
-Full aggregate findings and archive hash: [preliminary audit](reports/audits/preliminary_archive_audit.md).
+## Engineering checks
+- Lightweight GitHub Actions run 50140747918: passed.
+- Python compilation: passed.
+- Archive audit utility unit tests: 2 passed.
+
+Full aggregate findings and archive hash: reports/audits/preliminary_archive_audit.md.
 
 ## Current blockers
 - The NYU pilot is not the planned full multi-site ABIDE-I cohort. Cohort target and age criteria must be fixed before rewriting sample-size claims.

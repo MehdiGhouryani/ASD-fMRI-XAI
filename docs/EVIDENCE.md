@@ -9,6 +9,13 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Result: six processed fMRI scans, all ASD; no control fMRI results; no ReHo/fALFF/SSAE/XAI/ROAR evidence.
 - Scope: archive integrity and aggregate inventory only, not a scientific experiment.
 
+## CI-001 — lightweight repository checks
+- Commit: 6912cb3bd4747f08128a5f4af198fa9746581deb
+- Workflow run: 50140747918
+- Compile: passed
+- Unit tests: 2 passed
+- Scope: utility compilation and synthetic archive tests only; no fMRI analysis executed.
+
 ## Run evidence template
 | Field | Required content |
 |---|---|
