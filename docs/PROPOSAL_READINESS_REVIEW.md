@@ -18,7 +18,7 @@ The approved proposal centers on:
 
 The practical report describes two separate runs:
 
-1. **WSL multisite pediatric run:** 193 children under 12, Schaefer-200/Yeo-7, ROI time series, parcel homogeneity, FC/Fisher-Z, 28 network measures, OLS, FDR, within-site permutation and QC-FC. The report names output tables, but the exact cohort manifest, group split, source code and A–F tables were not supplied. Treat these methods and outcomes as report-only claims.
+1. **WSL multisite pediatric run:** 193 children with AGE_AT_SCAN <=12, Schaefer-200/Yeo-7, ROI time series, parcel homogeneity, FC/Fisher-Z, 28 network measures, OLS, FDR, within-site permutation and QC-FC. The report names output tables, but the exact cohort manifest, group split, source code and A–F tables were not supplied. Treat these methods and outcomes as report-only claims.
 2. **NYU Colab run:** Schaefer-400, six processed fMRI cases (6 ASD, 0 controls), six ROI time series and six Pearson FC matrices. The archive verifies the arrays and matrices but cannot support group comparisons or classification.
 
 The recommended revision is a narrower Schaefer-200/Yeo-7 FC + parcel-homogeneity proposal, conditional on supervisor approval. It is not a claim that the original XAI/SSAE/ROAR/new-atlas objectives were completed.

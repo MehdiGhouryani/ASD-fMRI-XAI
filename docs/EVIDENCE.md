@@ -26,7 +26,7 @@ This file is the source of truth for evidence status. Do not upgrade report-only
 ## REPORT-001 — WSL multisite analysis (report-only)
 
 - Source: practical report, pages 5–7 and 21–29.
-- Describes N=193 children under 12, Schaefer-200/Yeo-7, parcel homogeneity, FC/Fisher-Z, 28 network measures, OLS, FDR, 5,000 within-site permutations and QC-FC.
+- Describes N=193 children with AGE_AT_SCAN <=12, Schaefer-200/Yeo-7, parcel homogeneity, FC/Fisher-Z, 28 network measures, OLS, FDR, 5,000 within-site permutations and QC-FC.
 - Exact cohort manifest, ASD/control split, source code and A–F output tables are absent.
 - All methods and numeric claims remain report-only.
 
@@ -46,5 +46,6 @@ This file is the source of truth for evidence status. Do not upgrade report-only
 
 ## CI
 
-- Last verified before this documentation commit: [50159852333](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50159852333), success.
+- Latest CI: [50164017278](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50164017278), success on the current main commit 7cfff5106c7730a40bb86000920fe88262587bf5.
+- Compile: passed. Unit tests: 10 passed.
 - CI checks Python compilation and synthetic tests only; it does not validate neuroimaging science.

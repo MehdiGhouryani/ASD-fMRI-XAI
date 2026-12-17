@@ -5,7 +5,7 @@
 | ID | Topic | Current decision/state |
 |---|---|---|
 | D01 | Available data | Use only the files already supplied. The user has no further source data or outputs to provide. |
-| D02 | WSL multisite cohort | 193 children under 12 is report-reported. Exact manifest and ASD/control split are unavailable; not independently verified. |
+| D02 | WSL multisite cohort | 193 children with AGE_AT_SCAN <=12 is report-reported. Exact manifest and ASD/control split are unavailable; not independently verified. |
 | D03 | NYU run | Separate technical pilot: 6 processed ASD BOLD cases, 0 controls. Never merge with WSL. |
 | D04 | Candidate retained method | Schaefer-200/Yeo-7 cortical ROI time series, parcel homogeneity, FC/Fisher-Z, network summaries and report-described multisite statistics. Report-only until source tables are independently checked. |
 | D05 | Preprocessing | Report describes CPAC/PCP, MNI152, 0.01–0.1 Hz band-pass and GSR disabled. Do not claim DPARSF/CCS comparison without evidence. |

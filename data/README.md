@@ -4,7 +4,7 @@ All files currently available from the user's supplied project materials have be
 
 ## Separate runs
 
-- **WSL multisite:** the practical report describes 193 children under 12 and a Schaefer-200/Yeo-7 analysis. The exact cohort manifest, ASD/control split, source code and A–F output tables are unavailable. These details remain report-only.
+- **WSL multisite:** the practical report describes 193 children with AGE_AT_SCAN <=12 and a Schaefer-200/Yeo-7 analysis. The exact cohort manifest, ASD/control split, source code and A–F output tables are unavailable. These details remain report-only.
 - **NYU pilot:** the supplied ZIP verifies 6 processed ASD BOLD cases and 0 controls, with six Schaefer-400 time series and six Pearson FC matrices. This is not a two-group cohort.
 
 ## Missing WSL artifacts

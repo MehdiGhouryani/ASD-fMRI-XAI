@@ -21,7 +21,7 @@ This is a candidate for the reduced scope, not an approved replacement.
 | Evidence source | What it establishes | What it does not establish |
 |---|---|---|
 | Original approved proposal | Approved scope includes voxelwise ReHo/fALFF, SSAE + Softmax, XAI, ROAR and XAI-guided parcellation. | That any of these methods were executed. |
-| Practical report — WSL multisite run | Describes 193 children under 12, Schaefer-200/Yeo-7, parcel homogeneity, FC, OLS, FDR, within-site permutation and QC-FC. | The exact analyzed-subject manifest, ASD/control split, source code and A–F output tables are not supplied. These are report-only claims. |
+| Practical report — WSL multisite run | Describes 193 children with AGE_AT_SCAN <=12, Schaefer-200/Yeo-7, parcel homogeneity, FC, OLS, FDR, within-site permutation and QC-FC. | The exact analyzed-subject manifest, ASD/control split, source code and A–F output tables are not supplied. These are report-only claims. |
 | NYU results ZIP | Verifies 6 processed fMRI cases (6 ASD, 0 controls), 6 time-series arrays (176×400), 6 raw Pearson FC matrices (400×400), and an ASD mean FC matrix. | Any two-group comparison, classifier performance, ReHo/fALFF, XAI, ROAR or new atlas. |
 | Phenotype metadata | Gives aggregate metadata counts and possible eligibility scenarios. | That a scan exists, was processed, passed image-level QC or belongs to the reported 193-person cohort. |
 
