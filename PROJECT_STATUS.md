@@ -26,4 +26,5 @@ Prepare the proposal draft around the report-described multi-site Schaefer-200 w
 ## Engineering
 - Work exclusively on main.
 - The aggregate phenotype audit includes child-age and rater-QC scenarios; synthetic tests cover those paths.
+- Latest GitHub Actions run [50159714586](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50159714586): compile passed; 10 unit tests passed.
 - CI validates code and documentation only, not neuroimaging results.

@@ -38,5 +38,6 @@ No multi-site group result is independently validated. Never fill metrics or cla
 - Full readiness review: docs/PROPOSAL_READINESS_REVIEW.md.
 
 ## CI
-- Latest verified CI before this update: [50150568811](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50150568811), success, commit 2e00507db3eeadb38e8867dc33bca108860383c8.
+- Latest CI: [50159714586](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50159714586), success, commit 2c52510b04ce815d5a65a516f2e08da489897a0b.
+- Compile: passed. Unit tests: 10 passed.
 - CI validates code and synthetic tests, not scientific outcomes.
