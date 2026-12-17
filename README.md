@@ -1,22 +1,21 @@
 # ASD-fMRI-XAI
 
-Research workspace for revising a resting-state fMRI research proposal and aligning its implementation with the revision requirements.
+Research workspace for revising the approved ASD resting-state fMRI proposal and producing reproducible experimental evidence.
 
-**Current phase: P0 — Foundation initialized; scientific protocol and data audit pending.**
+**Current phase: P0 — source reconciliation and archive audit.**
 
 ## Objective
-Compare ASD and typically developing controls using ABIDE-I BOLD signals, voxel-wise ReHo/fALFF, functional connectivity, SSAE + Softmax, XAI/ROAR, and data-driven functional parcellation. Deliver a coherent revised proposal and methodology, followed by reproducible experimental evidence for Chapters 3–4.
+Compare ASD and typically developing controls using ABIDE-I BOLD data, voxel-wise ReHo/fALFF, functional connectivity, SSAE + Softmax, XAI/ROAR, and XAI-guided functional parcellation. Deliver a coherent revised proposal and methodology, then evidence-backed outputs for Chapters 3–4.
 
 ## Start here
-- [AGENTS.md](AGENTS.md): implementation and research rules.
-- [PROJECT_STATUS.md](PROJECT_STATUS.md): current state and next action.
+- [AGENTS.md](AGENTS.md): research and implementation rules.
+- [PROJECT_STATUS.md](PROJECT_STATUS.md): current status and blockers.
 - [ROADMAP.md](ROADMAP.md): phases and acceptance gates.
-- [Revision requirements](docs/REQUIREMENTS.md): traceable scientific requirements.
-- [Protocol decisions](docs/PROTOCOL.md): confirmed constraints and unresolved choices.
-- [Data contract](data/README.md): required datasets and checks.
-- [Evidence registry](docs/EVIDENCE.md): result and revision traceability.
-
-No experimental findings have been validated by this repository yet. The initial scope is proposal/protocol preparation; computational execution is gated by data and protocol verification.
+- [Revision requirements](docs/REQUIREMENTS.md): traceable requests.
+- [Proposal revision map](docs/PROPOSAL_REVISION_MAP.md): proposed chapter structure.
+- [Protocol decisions](docs/PROTOCOL.md): confirmed constraints and open decisions.
+- [Preliminary ZIP audit](reports/audits/preliminary_archive_audit.md): inspection of the supplied NYU results.
+- [Data contract](data/README.md): data and storage rules.
 
 ## Data policy
-Keep participant-level records, private documents, NIfTI images, credentials, and large generated outputs outside Git. Only publish approved, non-identifying aggregate summaries and reproducibility metadata. See data/README.md.
+This repository is public. Keep source code, tests, configurations, aggregate non-identifying tables/figures and reproducibility records here. Keep raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents and credentials in approved Drive storage. Never publish the supplied ZIP as-is.

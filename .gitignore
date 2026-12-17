@@ -1,4 +1,4 @@
-# Local and sensitive inputs
+# Private and large inputs
 data/*
 !data/README.md
 private/
@@ -7,6 +7,10 @@ derivatives/
 outputs/
 runs/
 artifacts/
+nilearn_cache/
+.cache/
+logs/
+*.log
 *.nii
 *.nii.gz
 *.mgz
@@ -33,6 +37,7 @@ artifacts/
 *.pem
 *.key
 license.txt
+
 # Runtime
 __pycache__/
 *.py[cod]

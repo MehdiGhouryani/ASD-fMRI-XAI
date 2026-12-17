@@ -1,18 +1,23 @@
-# Data contract (external storage only)
+# Data contract
 
-Required sources: ABIDE-I phenotype, preprocessed 4D rs-fMRI derivatives (CPAC primary candidate; DPARSF/CCS for sensitivity), motion/QC, TR, standard-space masks and reference atlases (Schaefer, AAL, Brodmann). Verify source terms of use and permitted access.
+The dataset is stored outside GitHub in Google Drive. The Drive folder link is required before P1 begins; it has not yet been supplied in this project thread.
 
-Do not commit participant-level phenotype/ADOS, identifiable data, actual scans, personal documents or downloaded datasets. Use private approved storage with separate read-only inputs and generated outputs. No tokens or absolute personal paths in Git.
+## Required inputs
+- ABIDE-I phenotype and diagnostic labels.
+- Preprocessed 4D resting-state BOLD derivatives, including an appropriate unfiltered derivative for fALFF.
+- Motion/QC measures, TR, masks, spatial reference and preprocessing provenance.
+- CPAC, DPARSF and CCS derivatives for sensitivity analysis where available.
+- Schaefer, AAL and Brodmann reference atlases with version/source recorded.
 
-## Required external manifest
-One row per participant/scan/derivative, with subject ID, site, diagnostic group, age, sex, FD/QC status, pipeline, band-pass/GSR flags, TR, file path, geometry/shape, file availability, checksum and exclusion reason. Clinical fields (FIQ/ADOS) remain private. Maintain a distinct cohort table and a file manifest; document repeated scans.
+## Storage
+Keep raw scans, participant-level phenotype/ADOS, subject-linked time series, matrices, maps, model checkpoints and run caches in Drive. GitHub stores source code, schemas, tests, aggregate non-identifying reports and approved figures only. Do not commit the supplied ZIP as-is.
 
-## Gates
-- Reproduce eligibility from source phenotype; label ASD and control explicitly, without duplicate subjects.
-- Report actual counts at each filter stage, by group/site; compare with proposal target, not assume equality.
-- Verify scans physically exist, are readable 4D functional images, and correspond to the correct subject and derivative. T1 structural scans cannot substitute for BOLD.
-- Verify non-band-pass derivative for fALFF; confirm TR, geometry and adequate valid timepoints.
-- Maintain common reference mask, voxel index mapping and atlas versions.
-- Block downstream execution if either group is absent or critical metadata are unresolved.
+## Manifest
+Maintain one private row per participant/scan/derivative: subject ID, site, group, age, sex, FD/QC, pipeline, band-pass/GSR flags, TR, path, shape/affine, checksum and exclusion reason. Clinical fields remain private.
 
-Publish only non-identifying aggregate cohort summaries and approved artifacts. A list of file paths alone is not evidence that images exist.
+## Data gates
+- Reproduce inclusion/exclusion from source phenotype; report actual group/site counts.
+- Confirm scans physically exist, are readable 4D functional images and match the subject and derivative.
+- Verify non-band-pass input for fALFF and document TR, filtering and nuisance regression.
+- Maintain common reference mask and voxel mapping.
+- Stop if either group is absent or critical metadata are unresolved.

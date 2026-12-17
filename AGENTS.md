@@ -1,12 +1,12 @@
 # Working instructions
 
-- Start with PROJECT_STATUS.md, ROADMAP.md and docs/REQUIREMENTS.md. Read only the files needed for the active phase.
-- Preserve the approved proposal as the baseline. Record any proposed deviation in docs/PROTOCOL.md; substantive changes require supervisor approval. Do not silently change the research question, cohort, methods or success criteria.
-- Work on the active phase only. Keep the main branch clean; use small, coherent commits, concise comments and diagnostic logs.
-- Do not mark an analysis complete without a successful run, verified outputs, configuration, commit SHA, and evidence entry. Distinguish planned, implemented, tested, executed and validated.
-- Never fabricate sample sizes, accuracy, p-values, maps or clinical associations. Missing inputs or failed checks must be reported.
-- Split by subject before fitting any learned transform, feature selection, imputation, confound regression, harmonization, pretraining, tuning, XAI backgrounds or learned atlas used for predictive evaluation. Fit on training data only; hold outer test sets untouched until evaluation. Prevent duplicate participant/pipeline leakage.
-- Preserve voxel-to-feature mappings and spatial reference; parcel-level measures cannot replace voxel-wise measures.
-- Prefer reproducible scripts/configuration over notebooks with hidden state. Use deterministic seeds, versioned manifests and resumable processing.
-- Test small synthetic/real pilot cases before full runs; GitHub Actions for lightweight tests only. Never publish clinical participant data or private thesis documents.
-- Update PROJECT_STATUS.md and docs/EVIDENCE.md at each completed gate. No unrelated methods, decorative files or duplicate reports.
+- Start with PROJECT_STATUS.md, ROADMAP.md and docs/REQUIREMENTS.md. Work on the active phase only.
+- Preserve the approved proposal as baseline. Record proposed deviations in docs/PROTOCOL.md; substantive changes to cohort, aims or methods require supervisor approval.
+- Keep main clean; use small, coherent commits, concise comments and diagnostic logs.
+- Distinguish planned, implemented, tested, executed and validated. Never fabricate sample sizes, accuracy, p-values, maps or clinical associations.
+- Split by subject before fitting transforms, feature selection, imputation, confound regression, harmonization, pretraining, tuning, XAI backgrounds or learned atlases. Fit on training data only; hold outer test sets untouched.
+- Preserve voxel-to-feature mappings and spatial reference. Parcel-level measures cannot replace voxel-wise measures.
+- Prefer reproducible scripts/configuration over hidden notebook state. Use deterministic seeds, versioned manifests and resumable processing.
+- GitHub Actions are for lightweight tests, lint and integrity checks, not full fMRI processing.
+- This is a public repository: publish code, tests, schemas and reviewed aggregate non-identifying outputs only. Never commit raw scans, participant-level phenotype/ADOS, subject-linked arrays, private documents, credentials or cache files.
+- Update PROJECT_STATUS.md and docs/EVIDENCE.md at each completed gate. Avoid unrelated methods and duplicate outputs.

@@ -1,0 +1,94 @@
+{
+  "archive": {
+    "name": "ABIDE_NYU_results.zip",
+    "sha256": "8bfee8b771285d2ef160fd2cfa0d7328082693cec92c7e24f2f42557c0d1a025",
+    "file_count": 86,
+    "uncompressed_bytes": 57068765,
+    "run_date": "2026-10-29 12:58:21"
+  },
+  "cohort": {
+    "n": 135,
+    "groups": {"ASD": 61, "Control": 74},
+    "age_years": {"min": 6.47, "median": 11.69, "max": 17.88},
+    "phenotype_fd_mm": {"min": 0.0161, "median": 0.0607, "max": 0.3722},
+    "processed_age_years": {"min": 7.13, "median": 10.03, "max": 13.2},
+    "processed_fd_mm": {"min": 0.0301, "median": 0.0472, "max": 0.1909},
+    "availability": {
+      "fMRI": {"ASD": 6, "Control": 0},
+      "T1": {"ASD": 33, "Control": 30},
+      "both": {"ASD": 5, "Control": 0}
+    }
+  },
+  "processed_fMRI": {
+    "n": 6,
+    "groups": {"ASD": 6, "Control": 0},
+    "time_series_arrays": 6,
+    "FC_matrices": 6,
+    "timepoints": [176],
+    "ROI_counts": [400],
+    "mean_abs_offdiag_FC": {"min": 0.1636, "median": 0.2023, "max": 0.5234},
+    "ASD_mean_FC_present": true
+  },
+  "files": {
+    "inventory_entries": 125,
+    "inventory_status": {"MISSING": 119, "FOUND_BY_FILENAME": 6},
+    "T1_files_discovered_reported": 193,
+    "T1_QC_rows": 63,
+    "T1_QC_preview_images": 30,
+    "NIfTI_files": 1,
+    "python_sources_outside_cache": 0,
+    "notebooks": 0,
+    "environment_files": [],
+    "cache_metadata_files": 6,
+    "extraction_settings": {
+      "confounds_supplied": false,
+      "sample_mask_supplied": false,
+      "tr_seconds": null,
+      "high_pass_hz": null,
+      "low_pass_hz": null,
+      "detrend": true,
+      "standardize": "zscore_sample",
+      "smoothing_fwhm": null
+    },
+    "processing_errors_rows": 0
+  },
+  "missing_expected_outputs": [
+    "FC_mean_Control.csv",
+    "FC_difference_ASD_minus_Control.csv",
+    "edgewise_FC_group_statistics_FDR.csv",
+    "top_30_edges_by_FDR.csv",
+    "ROI_temporal_variability_group_statistics.csv",
+    "classification_CV_metrics.json"
+  ],
+  "voxelwise_ReHo_files": 0,
+  "voxelwise_fALFF_files": 0,
+  "XAI_files": 0,
+  "ROAR_files": 0,
+  "manual_array_validation": {
+    "roi_time_series": {
+      "count": 6, "shape": [176,400], "all_finite": true,
+      "nan_count": 0, "standardization": "zscore_sample"
+    },
+    "individual_FC": {
+      "count": 6, "shape": [400,400], "all_finite": true,
+      "symmetric": true, "unit_diagonal": true, "correlation_scale": "raw Pearson r"
+    },
+    "group_mean_FC": {
+      "shape": [400,400], "all_finite": true, "symmetric": true,
+      "unit_diagonal": true, "csv_npy_max_abs_difference": 9.963817965141786e-17,
+      "matches_arithmetic_mean_of_six_individual_matrices": true
+    },
+    "potential_QC_flag": {
+      "max_mean_abs_offdiagonal_FC": 0.5234,
+      "other_five_range": [0.1636,0.2073],
+      "corresponding_mean_FD_mm": 0.1909,
+      "interpretation": "Review; do not automatically exclude."
+    }
+  },
+  "privacy_flags": {
+    "participant_phenotype_files": true,
+    "subject_level_arrays": true,
+    "anatomical_preview_images": true,
+    "publish_archive_as_is": false
+  }
+}
