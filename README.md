@@ -2,10 +2,10 @@
 
 Research workspace for revising the approved ASD resting-state fMRI proposal and producing reproducible experimental evidence.
 
-**Current phase: P0 — source reconciliation and archive audit.**
+**Current phase: P1 — evidence recovery and scope approval.**
 
 ## Objective
-Compare ASD and typically developing controls using ABIDE-I BOLD data, voxel-wise ReHo/fALFF, functional connectivity, SSAE + Softmax, XAI/ROAR, and XAI-guided functional parcellation. Deliver a coherent revised proposal and methodology, then evidence-backed outputs for Chapters 3–4.
+Align the existing proposal with verified prior ABIDE-I practical work, without rebuilding the entire thesis or inventing results. The candidate focus is atlas-based resting-state functional connectivity using Schaefer. A comparative ASD/control scope is conditional on recovering valid two-group evidence. The original XAI/voxelwise/deep-learning objectives remain documented as discrepancies requiring supervisor approval before removal or reinstatement. No new experiments are authorized by this scope update.
 
 ## Start here
 - [AGENTS.md](AGENTS.md): research and implementation rules.

@@ -1,29 +1,25 @@
-# Data contract
+# Data and evidence intake
 
-The dataset is stored outside GitHub in Google Drive. The shared `abide_t1.zip` (approximately 927 MB) was identified, but archive contents remain unverified due to the reader's 256 MiB per-file limit. Phenotype metadata and the previous NYU result archive have already been audited. An accessible extracted folder and the actual functional BOLD derivatives are still required to pass P1.
+## Priority: recover small existing outputs first
+The practical report describes a separate multisite Schaefer-200 analysis of 193 children. Obtain the actual files (not screenshots or report prose):
+- A_parcel_homogeneity.csv
+- B_network_fc.csv
+- C_global_measures.csv
+- D_edge_fc.csv
+- E_network_permutation.csv
+- F_qcfc.csv
+- Original analyzed-cohort manifest with group/site, inclusion/QC status, and exact processed counts.
+- Original multisite code/notebook, run configuration, output logs and any GSR/FD sensitivity tables (if available).
 
-## Intake checklist
-- Inspect the ZIP locally or in an authorized Drive-mounted runtime; list archive members without extracting if only an inventory is needed (`python -m zipfile -l /path/to/abide_t1.zip`). Keep file paths and subject-level records private.
-- Distinguish structural T1 from 4D BOLD data; provide the functional derivative source, preprocessing strategy and metadata. T1 alone is insufficient for ReHo/fALFF.
-- Preserve the original hierarchy, and keep both ASD and control groups traceable through the private manifest.
-- Run `python scripts/audit_phenotype.py /path/to/Pheno.csv` for aggregate metadata counts. These counts do not verify scan availability.
+The names above come from the report; existence is not established. The manifest must match result rows and the exact atlas/derivative. Validate schemas, missingness, sample counts, effect sizes, raw/adjusted p-values and run provenance before accepting group findings.
 
-## Required inputs
-- ABIDE-I phenotype and diagnostic labels.
-- Preprocessed 4D resting-state BOLD derivatives, including an appropriate unfiltered derivative for fALFF.
-- Motion/QC measures, TR, masks, spatial reference and preprocessing provenance.
-- CPAC, DPARSF and CCS derivatives for sensitivity analysis where available.
-- Schaefer, AAL and Brodmann reference atlases with version/source recorded.
+## Already available
+Full phenotype and NYU/youth metadata, supplied t1.py, and NYU result ZIP have been audited. They do not prove a 193-child processed cohort. The shared abide_t1.zip (~927 MB) was identified but contents were not inspected (reader limit 256 MiB). Its name suggests structural imaging; verify rather than infer contents.
+
+## If essential rerun is approved
+Provide accessible 4D BOLD derivatives and provenance, matching phenotype, motion/QC, TR, spatial reference and atlas version. T1 alone is insufficient. Prefer existing outputs and request raw images only when necessary.
 
 ## Storage
-Keep raw scans, participant-level phenotype/ADOS, subject-linked time series, matrices, maps, model checkpoints and run caches in Drive. GitHub stores source code, schemas, tests, aggregate non-identifying reports and approved figures only. Do not commit the supplied ZIP as-is.
+Keep participant-level records, raw scans, subject-linked arrays and private documents in authorized Drive storage. GitHub stores code, tests, aggregate non-identifying evidence and approved reports. Do not publish raw clinical data or private sharing links.
 
-## Manifest
-Maintain one private row per participant/scan/derivative: subject ID, site, group, age, sex, FD/QC, pipeline, band-pass/GSR flags, TR, path, shape/affine, checksum and exclusion reason. Clinical fields remain private.
-
-## Data gates
-- Reproduce inclusion/exclusion from source phenotype; report actual group/site counts.
-- Confirm scans physically exist, are readable 4D functional images and match the subject and derivative.
-- Verify non-band-pass input for fALFF and document TR, filtering and nuisance regression.
-- Maintain common reference mask and voxel mapping.
-- Stop if either group is absent or critical metadata are unresolved.
+Use `python scripts/audit_phenotype.py /path/to/Pheno.csv` for aggregate metadata counts; this is not a physical-scan audit.

@@ -36,6 +36,13 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Unit-test step: passed
 - Scope: repository utilities and synthetic tests only; no functional MRI analysis executed.
 
+## SCOPE-001 — owner-directed revision
+- Goal: align proposal to prior verified practical work; minimize reruns. This supersedes the previous full-method implementation plan.
+- Evidence recovery and scope approval are active. Supervisor approval is not recorded.
+- Report pp. 21–30 describes multisite Schaefer-200 homogeneity, FC, OLS, permutations, QC-FC and sensitivity work on a stated 193 children. Underlying tables and processed group counts have not been independently recovered; do not use as confirmed findings.
+- A title-only file search found no independent A_parcel_homogeneity.csv through E_network_permutation.csv. Library listing also did not surface them; mounted Drive was not exhaustively searched.
+- Latest prior CI: 50147428600 (success), commit 6f0a96649893fe2c6dcd87b5b95c2f1ff985f263.
+
 ## Run evidence template
 | Field | Required content |
 |---|---|
@@ -53,11 +60,9 @@ No full experimental result has been validated. Never fill metrics or claims wit
 |---|---|---|---|---|
 | R01–R13 | See docs/REQUIREMENTS.md | Pending detailed review | Pending | None |
 
-## Deliverable inventory
-- Cohort flow and aggregate QC tables.
-- Individual ReHo/fALFF NIfTI maps in Drive; group maps and corrected statistics.
-- SSAE curves, out-of-fold metrics and predictions (individual records external).
-- XAI maps and ROAR curves.
-- New atlas maps and atlas-comparison/stability tables.
-- ADOS analysis when supported; otherwise documented unavailability.
-- Revised proposal and evidence-backed Chapters 3/4.
+## Active deliverables
+- Verified cohort and output summary, plus explicit missing-evidence list.
+- Approval record and final section-by-section proposal revision map.
+- Recovered and validated aggregate FC/homogeneity/statistical tables where available; no fabricated outputs.
+- Revised proposal and evidence-consistent practical report after approval.
+- Preserve prior audits. Original voxelwise/deep-learning/XAI/atlas requirements remain in docs/REQUIREMENTS.md as unresolved scope decisions.

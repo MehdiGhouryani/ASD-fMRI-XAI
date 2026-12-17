@@ -1,7 +1,9 @@
 # Working instructions
 
 - Start with PROJECT_STATUS.md, ROADMAP.md and docs/REQUIREMENTS.md. Work on the active phase only.
-- Preserve the approved proposal as baseline. Record proposed deviations in docs/PROTOCOL.md; substantive changes to cohort, aims or methods require supervisor approval.
+- Preserve the original proposal as baseline. The active owner-directed goal is evidence-first proposal alignment, not completion of every original experimental method. Record discrepancies and proposed scope changes in docs/PROTOCOL.md; substantive changes require supervisor approval.
+- Recover prior evidence before considering any rerun. Distinguish available metadata, report-only claims, code-only methods, and verified output. Do not start new experiments or finalize the proposal before the scope/evidence gate is met.
+- Keep the repository current at every work session: update the existing status, requirements and evidence records; avoid redundant reports.
 - Work exclusively on `main` for this project. Commit directly with a checked parent SHA; do not create development branches or pull requests unless the owner explicitly changes this rule.
 - Keep `main` clean; use small, coherent commits, concise comments and diagnostic logs.
 - Distinguish planned, implemented, tested, executed and validated. Never fabricate sample sizes, accuracy, p-values, maps or clinical associations.

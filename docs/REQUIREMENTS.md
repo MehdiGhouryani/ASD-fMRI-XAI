@@ -1,25 +1,24 @@
-# Revision requirements
+# Revision requirements — original commitments and proposed disposition
 
-Source hierarchy: approved proposal, explicit revision requests, then prior implementation/report. Prior report claims are not evidence of successful execution.
+The original proposal and supervisor review are the baseline. The owner's new instruction is to align the proposal with real prior work, not to assert completion or silently waive original requirements. Removal of core commitments requires supervisor approval.
 
-| ID | Required correction | Acceptance evidence |
+| ID | Original requirement / issue | Evidence and proposed disposition |
 |---|---|---|
-| R01 | Resolve ABIDE-I target (planned 884: 408 ASD/476 control; age range 7–64) vs child-only and NYU analyses; no unjustified population changes. | Cohort flow, inclusion/exclusion log, per-group and per-site counts, missing scan audit. |
-| R02 | Align title, aims, methods and scope with the approved scientific question. Remove structural FreeSurfer analysis and Intrinsic Ignition from core scope. | Revision map and revised text; supporting structural preprocessing only where needed. |
-| R03 | Voxel-wise ReHo using Kendall's W with 26 neighbors and center. | Tested implementation and individual NIfTI maps; group statistics with confound/multiplicity control. |
-| R04 | Voxel-wise fALFF from non-band-pass-filtered BOLD, with verified TR and spectral convention. | Tested low-frequency/total-spectrum ratio, subject maps, group statistics. |
-| R05 | Keep voxel-level analyses separate from ROI functional connectivity and parcel homogeneity; include group-specific baseline parcellation. | Feature definitions, FC matrices with Fisher Z where applicable, homogeneity, group maps and split-half stability. |
-| R06 | Primary classifier SSAE + Softmax; pretrain then fine-tune; baseline logistic regression allowed. | Five-fold subject-disjoint evaluation with train/validation/test protocol and reproducible metrics. |
-| R07 | Implement SHAP, Integrated Gradients, GradientSHAP, DeepLIFT; determine additional LIME requirement from proposal. | Attribution maps with correct feature-to-voxel geometry; methods, background/baseline and seeds recorded. |
-| R08 | ROAR: remove important features, retrain from scratch and compare random removal. | Matched fractions, seeds, folds, curves and uncertainty. |
-| R09 | Redefine boundaries using XAI and functional similarity with spatially coherent clustering. | Group-specific, documented NIfTI label maps, not just importance heatmaps or relabelled existing ROIs. |
-| R10 | Compare new maps to Schaefer, AAL and Brodmann. | Common spatial support, fair atlas comparisons; Dice/matching, homogeneity, network coherence (delta eta squared as defined by cited method), silhouette and predictive utility. |
-| R11 | Evaluate stability/reproducibility and sensitivity across CPAC, DPARSF and CCS where data permit; control site and other confounds. | Split-half, repeated seeds, cross-pipeline same-subject comparisons, sensitivity and limitations. |
-| R12 | ADOS clinical association within eligible ASD participants. | Valid measure/module definition, missingness, covariate-adjusted estimates and multiplicity correction, or explicit unavailability. |
-| R13 | Provide actual reproducible outputs and align Chapters 3/4. | Run manifest, numerical tables, figures, NIfTI maps, predictions and documented failures; proposal uses future tense for unexecuted work. |
+| R01 | Full ABIDE-I, planned 884 (408/476), age 7–64 | Metadata yields 883 with age floor or 884 without. NYU processed 6/0; reported multisite 193 unverified. Confirm actual cohort; revise population accordingly. |
+| R02 | Title, scope, aims | Propose atlas-based FC focus, contingent on approval and recovered evidence. T1 QC is supporting work only; Intrinsic Ignition is future work in report. |
+| R03 | Voxelwise ReHo/KCC | No verified output. Propose removal, not replacement with ROI homogeneity. |
+| R04 | Voxelwise fALFF | No verified output. Propose removal; filtered FC data cannot demonstrate fALFF. |
+| R05 | ROI FC and homogeneity; baseline group parcellation | NYU raw Pearson FC verified for 6 ASD; multisite Schaefer-200 homogeneity and FC reported only. Retain proven FC; hold other claims pending tables. No newly learned parcellation evidenced. |
+| R06 | SSAE + Softmax and CV | No SSAE output. Logistic Regression coded but no verified training metrics. Remove classifier claims unless valid evidence is recovered; approval required. |
+| R07 | SHAP, IG, GradientSHAP, DeepLIFT, LIME | No verified outputs. Proposed removal requires approval. |
+| R08 | ROAR | No verified output. Proposed removal requires approval. |
+| R09 | XAI-guided boundary redefinition | Existing Schaefer atlas only. Do not equate atlas application with atlas creation. Proposed removal requires approval. |
+| R10 | Schaefer/AAL/Brodmann comparison | No verified comparison. Proposed removal requires approval. |
+| R11 | Cross-pipeline reproducibility and confound handling | Multisite QC-FC, OLS, GSR and FD sensitivity described only; retain only verified analyses. No cross-pipeline claim. |
+| R12 | ADOS association | Clinical fields exist; no verified association results. Exclude claims absent evidence. |
+| R13 | Actual outputs and consistency | Preserve existing audits, recover original tables, document limits and align all revised sections. |
 
-## Source locations (for private source review)
-Approved proposal: aims and novelty pp. 7–8; operational definitions pp. 9–10; methodology pp. 10–14; planned cohort and CV p. 12. Prior report: cohort pp. 5–7; functional preprocessing pp. 21–23; classification pp. 29–30. Verify these against the private originals before revising exact prose.
+## Source locations
+Original proposal: title and keywords p. 1; problem and rationale pp. 3–4; novelty and aims pp. 7–8; questions and hypotheses pp. 8–9; variables pp. 9–10; methodology and planned sample pp. 10–14. Practical report: cohort pp. 5–7; functional methods pp. 21–25; statistical methods pp. 26–29; classification and future Ignition pp. 29–31. Existing audits provide aggregate evidence.
 
-## Status
-All R01–R13 are open. Repository initialization is not a scientific result.
+All scope reductions remain proposals until supervisor approval. No requirement is marked scientifically complete on the basis of missing output or a changed title.

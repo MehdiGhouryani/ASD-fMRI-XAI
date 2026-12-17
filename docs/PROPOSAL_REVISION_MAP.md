@@ -1,76 +1,25 @@
-# Proposal revision map
+# Proposal revision map — pre-approval
 
-This map translates the supervisor/reviewer requests into a revised proposal structure. It is a working draft; retain the approved proposal as the baseline and obtain approval for substantive changes.
+Not a final proposal. The proposed scope is conditional on recovery of sufficient evidence and supervisor approval.
 
-## 1. Title and abstract
-- Preserve the approved title unless the supervisor explicitly authorizes a change.
-- State the target population, ABIDE-I resting-state fMRI, voxel-wise BOLD measures, SSAE + Softmax, XAI/ROAR and XAI-guided functional parcellation consistently.
-- Do not claim that a method or result has already been completed when it is only planned.
+| Original section | Proposed correction |
+|---|---|
+| Title and keywords | Replace voxelwise XAI-guided redefinition with atlas-based resting-state functional connectivity. Use a comparative title only if two-group data are verified. |
+| Problem and importance (pp. 3–4) | Focus on regional connectivity in ASD; remove the claim that this study solves the XAI black-box or atlas-boundary problem. |
+| Novelty (p. 7) | Remove unsupported XAI redefinition, ROAR and novel atlas claims. Describe only demonstrable contribution; do not manufacture a substitute novelty. |
+| General and specific aims (pp. 7–8) | Retain data QC, ROI series and FC. Keep parcel homogeneity and group-level inference only if multisite outputs are recovered. Remove unverified methods with approval. |
+| Questions (pp. 8–9) | Match actual regional FC analysis; drop questions about best XAI method, boundary improvement and biological correspondence absent supporting work. |
+| Hypotheses (p. 9) | Original H1: voxelwise group difference / network coherence; revise to regional FC group difference only with comparative evidence. H2: gradient XAI superiority in ROAR; propose removal. H3: XAI atlas improvement and diagnostic accuracy; propose removal. No significance claim or retrospective outcome-driven hypothesis. For descriptive scope, replace comparative hypotheses with descriptive questions. |
+| Operational variables (pp. 9–10) | ASD label, ROI BOLD time series, Pearson FC, motion/QC; Fisher Z and other metrics only if verified or explicitly planned. |
+| Population and sampling (p. 12) | Report exact verified analyzed subjects by group and cohort, separately from phenotype eligibility and T1 counts. Do not merge multisite and NYU. |
+| Methods (pp. 10–14) | Describe the actual atlas and resolution, derivative provenance, time-series extraction, FC and verified statistics. No claim that ReHo/fALFF, SSAE, XAI, ROAR, learned atlas or ADOS association were executed. |
+| Analysis, references, schedule | Retain methods/metrics with evidence; update sources and tasks to match scope. Avoid unsupported clinical or diagnostic conclusions. |
 
-## 2. Problem statement and novelty
-- Explain why voxel-wise local activity (ReHo/fALFF), regional connectivity and explainable deep learning are complementary but distinct.
-- Frame the main novelty as evidence-based functional-region refinement from reliable model explanations and BOLD functional similarity.
-- Avoid adding structural FreeSurfer analysis or Intrinsic Ignition as core objectives unless separately approved.
+## Candidate title paths (not approved)
+- Comparative: Analysis of resting-state brain functional connectivity in autism spectrum disorder and typically developing controls using the Schaefer atlas and ABIDE-I.
+- Descriptive fallback: Exploratory analysis of resting-state functional connectivity in a small NYU autism sample from ABIDE-I using the Schaefer atlas.
 
-## 3. Objectives and research questions
-1. Compare ASD and control groups using voxel-wise ReHo and fALFF.
-2. Characterize regional functional connectivity and parcel homogeneity separately from voxel-wise measures.
-3. Develop and evaluate SSAE + Softmax for ASD/control classification.
-4. Compare SHAP, Integrated Gradients, GradientSHAP and DeepLIFT; resolve whether LIME is also mandatory.
-5. Validate explanation faithfulness using ROAR against random feature removal.
-6. Generate XAI-guided functional regions and compare them with Schaefer, AAL and Brodmann.
-7. Test stability/reproducibility and examine ADOS associations when valid data exist.
+The comparative path is preferred only if original two-group evidence can be recovered and validated. The descriptive fallback is a material reduction in scope and may not meet thesis expectations.
 
-## 4. Population and sampling
-- The approved proposal plans 884 participants (408 ASD, 476 controls), from an initial ABIDE-I pool of 1,112 and age range 7–64.
-- Treat these as planned figures, not observed counts. Recompute the final cohort from available scans and predeclared QC.
-- Do not substitute the NYU 135-person subset or a child-only subset without explicitly revising and approving the population definition.
-- Report a flow diagram with counts after each criterion, by group and site.
-
-## 5. Data and preprocessing
-- Identify each ABIDE-I/PCP derivative and preprocessing pipeline precisely.
-- Verify 4D BOLD, TR, scan length, spatial geometry, mask, motion and nuisance-regression provenance.
-- Use an appropriate non-band-pass derivative for fALFF; do not compute total spectral power from a band-pass-filtered input.
-- Document whether filtering, global signal regression and nuisance regression were already performed. Avoid duplicate preprocessing.
-
-## 6. Voxel-wise functional maps
-- ReHo: Kendall's coefficient of concordance using the center voxel and its 26 neighbors; specify edge-mask handling and invalid time-series policy.
-- fALFF: define the low-frequency band, total-spectrum denominator, power/amplitude convention, sampling frequency and treatment of DC/Nyquist bins.
-- Generate individual NIfTI maps, then group-level effect/statistical maps with covariate control and multiple-comparison correction.
-
-## 7. Regional connectivity
-- Keep atlas-based ROI time series, FC matrices and parcel homogeneity as a separate analysis stream.
-- Apply Fisher-Z where specified before group-level inference and document diagonal handling.
-- Produce group summaries and corrected edge-wise statistics only when both groups and adequate sample sizes are available.
-
-## 8. SSAE + Softmax
-- Primary model: stacked sparse autoencoder with unsupervised pretraining, then supervised fine-tuning with Softmax.
-- Logistic regression may remain a baseline, not replace the primary model.
-- Implement five-fold evaluation with the stated 64% training, 16% validation and 20% test allocation per outer fold.
-- Keep all scaling, feature selection, imputation, confound handling, pretraining and tuning inside training partitions. Preserve subject-disjoint splits and report uncertainty and class-wise metrics.
-
-## 9. XAI and ROAR
-- Implement SHAP, Integrated Gradients, GradientSHAP and DeepLIFT; decide explicitly whether LIME is retained.
-- Record baselines/backgrounds, target class, fold, feature-to-voxel mapping and random seeds.
-- ROAR: rank features, remove matched fractions, retrain the model from scratch for each fraction and compare with random removal under identical splits.
-
-## 10. XAI-guided functional parcellation
-- Combine validated XAI importance with BOLD functional similarity/connectivity and spatial constraints.
-- Produce actual NIfTI label maps with reproducible cluster/boundary definitions.
-- Compare on common spatial support with Schaefer, AAL and Brodmann using overlap, homogeneity, network coherence, silhouette and stability measures.
-- Evaluate split-half and cross-pipeline reproducibility; do not use held-out test data to learn regions.
-
-## 11. Clinical and statistical analysis
-- ADOS association is conditional on valid, comparable scores and sufficient ASD participants. Document module, missingness and scoring.
-- Control age, sex, site, motion and FIQ where available and justified.
-- Predefine tests, effect sizes, confidence intervals and FDR/multiplicity correction.
-- Separate group-level inference from predictive evaluation.
-
-## 12. Expected outputs and feasibility
-- List individual/group ReHo and fALFF maps, FC results, SSAE metrics, XAI maps, ROAR curves, new atlas maps, atlas comparisons and ADOS analysis if available.
-- Include runtime/storage requirements, data availability, compute limits and a realistic schedule.
-- The final Chapter 3 must describe the method actually approved and executed; Chapter 4 must contain measured results, not proposed values.
-
-## Approval gates
-- Cohort change, age restriction, preprocessing choice, model input representation, XAI method list and atlas-learning strategy must be resolved before full execution.
-- Any unavailable data or infeasible analysis must be documented and discussed with the supervisor, not silently replaced.
+## Before final rewriting
+Recover original multisite result tables and cohort manifest; verify processed counts and methods. Obtain explicit supervisor approval for scope, title and hypotheses. Then write the full proposal using approved evidence, not the original unexecuted methods.

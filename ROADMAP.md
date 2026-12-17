@@ -1,19 +1,18 @@
-# Roadmap
+# Roadmap — evidence-first proposal alignment
 
-Each phase has a gate. Work in order; use a small two-group pilot before expensive runs. Proposal revision is developed alongside technical evidence, but a proposal may describe planned work, never imply it was executed.
+Owner-directed revision of 2026-12-17 supersedes the earlier full-method implementation roadmap. Original requirements remain traceable in docs/REQUIREMENTS.md and Git history.
 
-| Phase | Work | Acceptance gate |
+| Phase | Task | Exit gate |
 |---|---|---|
-| P0 | Reconcile source proposal, review requests, prior methods and outputs. Draft revised protocol and resolve ambiguities. | Requirements traceable; proposed changes marked; source inventory; approval-dependent decisions clearly identified. |
-| P1 | Obtain ABIDE-I phenotype and functional derivatives, validate identifiers, labels, QC, age, FD, TR, masks, affine and scan availability. | Reproducible cohort flow, ASD/control counts, missing/excluded reasons, data provenance, pilot with both groups. |
-| P2 | Compute unsmoothed voxel-wise KCC ReHo (center + 26 neighbors) and fALFF on unfiltered data; ROI FC, homogeneity and baseline group parcellation. | Tested numerical definitions, subject maps, aligned features, group effect/statistical maps and corrected inference; pilot then complete cohort. |
-| P3 | Train SSAE with unsupervised pretraining, sparsity and supervised Softmax fine-tuning; logistic regression baseline. | Fixed 5 outer folds, internal validation, leakage tests, out-of-fold predictions, accuracy/balanced accuracy/sensitivity/specificity/precision/F1/AUC and uncertainty. |
-| P4 | SHAP, Integrated Gradients, GradientSHAP, DeepLIFT; assess LIME requirement. ROAR with random removal baseline. | Fold-safe attributions, voxel mapping, multiple removal fractions/seeds, from-scratch retraining, comparable curves and method selection. |
-| P5 | Group-specific baseline maps and XAI-guided spatial parcellation using BOLD connectivity, validate against Schaefer/AAL/Brodmann. | NIfTI label maps, fair common-mask comparison, homogeneity, network coherence, Dice, silhouette, split-half stability, cross-pipeline repeatability and held-out diagnostic evaluation; ADOS analysis if eligible. |
-| P6 | Finalize revised proposal and reconcile Chapters 3–4 with actual evidence. | All required items mapped to text and evidence; final tables/figures/maps, run metadata and limitations; no unsupported claims. |
+| P0 | Audit available proposal, report, source, metadata and NYU ZIP. | Verified versus unverified claims classified; discrepancies mapped. |
+| P1 | Recover original multisite Schaefer-200 cohort manifest, tables, run configuration and any valid two-group results; confirm supervisor-approved scope. | Exact processed ASD/control counts and source provenance; decision on comparative vs descriptive design; approval documented. |
+| P2 | Validate retained output integrity, cohort membership, statistical assumptions, confounds, multiple testing and reproducibility. Only repair essential gaps if explicitly agreed. | Tables and figures supported by actual outputs; no invented metrics or unverified group claims. |
+| P3 | Rewrite Persian/English title, keywords, rationale, novelty, objectives, questions, hypotheses, variables, population, methods, statistics, references and timeline. | Each retained claim maps to evidence or is explicitly planned; removed methods approved; no unsupported novelty or performance. |
+| P4 | Reconcile proposal with practical report, prepare final deliverables and traceability. | Section-by-section consistency and reviewer approval; limitations disclosed. |
 
-## Execution rules
-- P0 can proceed without scans; P1 is the data gate.
-- Use externally stored data and configurable input/output roots.
-- Reuse proven prior code only after checking correctness against the new protocol.
-- Record negative or inconclusive results rather than optimize for desired outcomes.
+## Guardrails
+- Recover existing results before downloading scans or rebuilding.
+- Do not use 884/883 metadata eligibility, 135 NYU phenotype records or 193 reported children as processed sample counts.
+- With zero processed controls, NYU cannot support two-group tests, classifier performance or diagnostic claims.
+- If multisite evidence cannot be recovered, seek approval for a descriptive ASD pilot, or a separately approved minimal two-group rerun. Do not claim either has already been accepted.
+- ReHo, fALFF, SSAE, XAI, ROAR and new atlas development are not active implementation tasks under the revised scope; their removal from approved objectives is not yet authorized by the supervisor.
