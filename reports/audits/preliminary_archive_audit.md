@@ -51,8 +51,16 @@
 - The ASD mean FC matrix is 400 × 400; CSV and NPY copies agree to numerical precision and equal the arithmetic mean of the six individual matrices.
 - These are integrity checks, not statistical or clinical validation.
 
+## Recheck of saved outputs (2026-12-17)
+- Archive SHA-256 matches the original audit. Read overall_report.txt and processed_subjects.csv directly; classifier status is explicitly skipped because at least three processed subjects per group were required by that run. No Logistic Regression performance exists for this run.
+- Recomputed Pearson matrices from the six saved ROI arrays (NumPy corrcoef, rowvar=False); maximum absolute difference from the saved matrices: 0.0. Their arithmetic mean also exactly matches FC_mean_ASD.npy.
+- 79,800 unique off-diagonal edges per subject (400 × 399 / 2). Mean absolute r over all six subjects and these edges: 0.2471800578521679. Mean signed r: 0.18675620812898036. Mean absolute r of the group-average matrix: 0.19001087332339622 (different statistic). Fraction of negative subject-edge r values: 0.24818086883876359.
+- Sample temporal SD after standardization is 1 to numerical precision (ddof=1); population SD is approximately 0.997155 (ddof=0). Neither is evidence of physiological temporal variability; do not retain this measure as an independent finding.
+- One processed case has substantially higher mean absolute FC (0.5234), and the underlying functional scans and preprocessing remain unavailable for QC. No subject was excluded or new scientific hypothesis tested in this recheck.
+- These are descriptive summaries and arithmetic consistency checks on existing arrays, not between-group results, biological validation, or a new imaging experiment.
+
 ## Repository handling
 The ZIP includes participant-level phenotype/clinical fields, subject-linked time series/connectivity, anatomical preview images and cache files. Do not commit the ZIP or those files to the public repository. Keep source data and participant-level outputs in approved Drive storage; publish only reviewed, non-identifying aggregates and reproducibility metadata.
 
 ## Next gate
-Obtain the Drive dataset link and current execution script. Reproduce the cohort flow, verify file provenance and confirm an unfiltered derivative for fALFF before running the main analysis.
+Under the revised evidence-first scope, prioritize recovery of the original WSL Schaefer-200 cohort manifest and result tables (data/README.md). If these cannot be recovered, seek approval for a descriptive pilot or a minimal comparative rerun. No automatic fALFF or other new method implementation.

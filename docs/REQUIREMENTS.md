@@ -9,7 +9,7 @@ The original proposal and supervisor review are the baseline. The owner's new in
 | R03 | Voxelwise ReHo/KCC | No verified output. Propose removal, not replacement with ROI homogeneity. |
 | R04 | Voxelwise fALFF | No verified output. Propose removal; filtered FC data cannot demonstrate fALFF. |
 | R05 | ROI FC and homogeneity; baseline group parcellation | NYU raw Pearson FC verified for 6 ASD; multisite Schaefer-200 homogeneity and FC reported only. Retain proven FC; hold other claims pending tables. No newly learned parcellation evidenced. |
-| R06 | SSAE + Softmax and CV | No SSAE output. Logistic Regression coded but no verified training metrics. Remove classifier claims unless valid evidence is recovered; approval required. |
+| R06 | SSAE + Softmax and CV | No SSAE output. Logistic Regression coded; NYU run report explicitly confirms it was skipped, with no training metrics. Remove classifier claims unless valid evidence is recovered; approval required. |
 | R07 | SHAP, IG, GradientSHAP, DeepLIFT, LIME | No verified outputs. Proposed removal requires approval. |
 | R08 | ROAR | No verified output. Proposed removal requires approval. |
 | R09 | XAI-guided boundary redefinition | Existing Schaefer atlas only. Do not equate atlas application with atlas creation. Proposed removal requires approval. |

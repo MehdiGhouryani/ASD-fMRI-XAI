@@ -9,7 +9,7 @@ Active direction: minimize new work, recover and validate the existing evidence,
 | D03 Primary method | Atlas-based resting-state FC (Schaefer); distinguish 200-region multisite report from 400-region NYU output. Do not merge cohorts or resolutions. |
 | D04 Preprocessing | Report describes CPAC, MNI152, band-pass and no-GSR; actual NYU derivative provenance, TR and motion handling still require verification. |
 | D05 Statistics | NYU output is raw Pearson r, not demonstrated Fisher Z. Multisite OLS, homogeneity, permutation, QC-FC and sensitivity claims await independent tables and methods. |
-| D06 Classification | Logistic Regression exists in source only; neither its execution nor SSAE is verified. No performance claim. |
+| D06 Classification | Logistic Regression exists in source; NYU run report explicitly confirms it was skipped. No SSAE execution is verified. No performance claim. |
 | D07 Original novelty | ReHo/fALFF, SSAE, XAI/ROAR, learned parcellation and atlas comparison are proposed for exclusion, conditional on supervisor approval. |
 | D08 Clinical | ADOS metadata is not evidence of an association. No clinical/diagnostic utility claim from the current archive. |
 | D09 Structural analysis | T1 QC is an existing supporting result, distinct from BOLD. FreeSurfer claims require independent evidence; avoid expanding core scope. |

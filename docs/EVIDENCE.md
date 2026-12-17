@@ -58,6 +58,13 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Synthetic fixtures are not real findings. No original multisite tables have been recovered, and scientific validation is pending.
 - Prior CI for recovery documentation commit 6f9b7f80b385d6a156b1938e851dfc2d83308e10: 50148994557, success.
 
+## AUDIT-003 — saved NYU output consistency
+- Source: original ABIDE_NYU_results.zip, hash matches AUDIT-001. Direct inspection of overall_report.txt confirms classifier skipped, not merely absent from the archive.
+- Recomputed all six saved Pearson matrices from their ROI arrays; maximum absolute discrepancy 0.0. Group-average NPY also matches arithmetic mean exactly.
+- Descriptive aggregate mean absolute subject-edge r = 0.2471800578521679, across six ASD subjects and 79,800 unique edges per subject. No control group, significance or diagnostic performance result.
+- Sample SD after z-scoring is approximately 1; do not interpret as independent physiological variability. No new imaging experiment or subject exclusion.
+- Updated existing archive audit MD/JSON. CI for intake tool commit fbe6acd682aefb94aef2a744e07a4ddbfcce9896: [50149728171](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50149728171), success.
+
 ## Run evidence template
 | Field | Required content |
 |---|---|
