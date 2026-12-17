@@ -29,6 +29,13 @@ No full experimental result has been validated. Never fill metrics or claims wit
 - Unit tests: 2 passed
 - Scope: prior utility compilation and synthetic archive tests only; no fMRI analysis executed.
 
+## CI-002 — cohort audit and source review
+- Commit: c20edc1f66eb7e4cef058e0af1756abba1337c75
+- Workflow run: [50145962049](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50145962049)
+- Compile: passed
+- Unit-test step: passed
+- Scope: repository utilities and synthetic tests only; no functional MRI analysis executed.
+
 ## Run evidence template
 | Field | Required content |
 |---|---|

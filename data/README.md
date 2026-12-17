@@ -1,6 +1,12 @@
 # Data contract
 
-The dataset is stored outside GitHub in Google Drive. The Drive folder link is required before P1 begins; it has not yet been supplied in this project thread.
+The dataset is stored outside GitHub in Google Drive. The shared `abide_t1.zip` (approximately 927 MB) was identified, but archive contents remain unverified due to the reader's 256 MiB per-file limit. Phenotype metadata and the previous NYU result archive have already been audited. An accessible extracted folder and the actual functional BOLD derivatives are still required to pass P1.
+
+## Intake checklist
+- Inspect the ZIP locally or in an authorized Drive-mounted runtime; list archive members without extracting if only an inventory is needed (`python -m zipfile -l /path/to/abide_t1.zip`). Keep file paths and subject-level records private.
+- Distinguish structural T1 from 4D BOLD data; provide the functional derivative source, preprocessing strategy and metadata. T1 alone is insufficient for ReHo/fALFF.
+- Preserve the original hierarchy, and keep both ASD and control groups traceable through the private manifest.
+- Run `python scripts/audit_phenotype.py /path/to/Pheno.csv` for aggregate metadata counts. These counts do not verify scan availability.
 
 ## Required inputs
 - ABIDE-I phenotype and diagnostic labels.

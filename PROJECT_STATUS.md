@@ -49,8 +49,10 @@ The shared abide_t1.zip was identified as a 926,821,217-byte ZIP, but its conten
 3. Reconstruct the participant flow from actual 4D BOLD files, then lock the cohort before any model training.
 
 ## Engineering checks
-- Previous lightweight GitHub Actions run 50140747918: passed.
-- New phenotype audit utility has 2 synthetic unit tests; the next CI run will validate the committed version.
+- All three recorded lightweight CI runs passed: 50140747918, 50140926861 and 50145962049.
+- Latest validated code commit: `c20edc1f66eb7e4cef058e0af1756abba1337c75`; [CI run](https://github.com/MehdiGhouryani/ASD-fMRI-XAI/actions/runs/50145962049) confirms compilation and unit-test steps passed.
+- Work exclusively on `main`; no separate development branch or pull request.
+- CI validates utilities and synthetic tests, not scientific results.
 
 ## Completion rule
 A phase passes only when its acceptance criteria in ROADMAP.md are met and evidence is recorded. Do not equate committed code or draft text with completed experiments.
